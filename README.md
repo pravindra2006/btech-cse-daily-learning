@@ -104,7 +104,7 @@ Record each real study session below as you complete work.
 | Date (YYYY-MM-DD) | Subject | Topic / Activity | Files Added or Updated |
 | :--- | :--- | :--- | :--- |
 | 2026-11-30 | CN | Unit 1 & Unit 2 (OSI/TCP-IP, Physical layer, Framing & ARQ, MAC, IPv4/IPv6 subnetting, NAT, ARP/DHCP, Network devices) + PyNetStack simulator & web UI | [`CN/Notes/unit1_unit2_fundamentals.md`](CN/Notes/unit1_unit2_fundamentals.md), [`CN/Practical/pynetstack/`](CN/Practical/pynetstack/README.md) |
-| 2026-11-30 | MP | Unit 1 & Unit 2 (8085 architecture, instruction set, interrupts, assembly programs; 8086 BIU/EU, segmentation, physical address, relocation, addressing modes, instruction formats, pins) + 8085/8086 Python toolkit | [`MP/Notes/8085_and_8086_architecture.md`](MP/Notes/8085_and_8086_architecture.md), [`MP/Programs/8085_assembly_examples.asm`](MP/Programs/8085_assembly_examples.asm), [`MP/Practical/`](MP/Practical/README.md) |
+| 2026-11-30 | MP | Unit 1 & Unit 2 (8085 architecture, pins, flags, addressing modes, interrupts, timing diagrams, assembly programs; 8086 BIU/EU, registers, flags, segmentation, physical address, addressing modes, instruction formats, Min/Max pins, memory banking) + 8085/8086 Python toolkit | [`MP/Notes/8085_microprocessor.md`](MP/Notes/8085_microprocessor.md), [`MP/Notes/8086_microprocessor.md`](MP/Notes/8086_microprocessor.md), [`MP/Programs/8085_assembly_examples.asm`](MP/Programs/8085_assembly_examples.asm), [`MP/Practical/`](MP/Practical/README.md) |
 
 ---
 
