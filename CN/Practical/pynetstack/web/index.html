@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PyNetStack — Interactive Computer Networks Lab</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --panel: #111a2e;
+      --panel-2: #17233d;
+      --border: #253457;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --cyan: #38bdf8;
+      --emerald: #34d399;
+      --amber: #fbbf24;
+      --rose: #fb7185;
+      --violet: #a78bfa;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: radial-gradient(circle at top right, #162447 0%, var(--bg) 55%);
+      color: var(--text);
+      min-height: 100vh;
+    }
+    header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(11, 17, 32, 0.88);
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      padding: 14px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .badge {
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--cyan);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    nav { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tab-btn {
+      background: var(--panel);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 13px;
+      transition: all 0.15s ease;
+    }
+    .tab-btn:hover { color: var(--text); border-color: var(--cyan); }
+    .tab-btn.active {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.2), rgba(52, 211, 153, 0.15));
+      color: var(--cyan);
+      border-color: var(--cyan);
+    }
+    main { max-width: 1240px; margin: 0 auto; padding: 22px; }
+    .section { display: none; }
+    .section.active { display: block; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px; }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+    }
+    .card h2, .card h3 { margin: 0 0 12px; font-size: 16px; color: var(--cyan); }
+    .controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; margin-bottom: 14px; }
+    label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--muted); }
+    input, select {
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 13px;
+      min-width: 120px;
+    }
+    button.run-btn {
+      background: linear-gradient(135deg, #0284c7, #059669);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      padding: 9px 16px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 13px;
+    }
+    button.run-btn:hover { filter: brightness(1.1); }
+    pre, .trace-box {
+      background: #080d1a;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12.5px;
+      line-height: 1.55;
+      overflow-x: auto;
+      margin: 0;
+    }
+    .trace-line { padding: 3px 0; border-bottom: 1px dashed rgba(37, 52, 87, 0.5); }
+    .trace-line:last-child { border-bottom: none; }
+    .metric-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin-bottom: 12px; }
+    .metric {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    .metric .k { font-size: 11px; color: var(--muted); text-transform: uppercase; }
+    .metric .v { font-size: 16px; font-weight: 700; margin-top: 3px; color: var(--emerald); }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); }
+    th { color: var(--muted); font-size: 12px; text-transform: uppercase; }
+    .bar-bg { background: #080d1a; border-radius: 999px; height: 10px; overflow: hidden; border: 1px solid var(--border); }
+    .bar-fill { height: 100%; background: linear-gradient(90deg, var(--cyan), var(--emerald)); }
+    svg { width: 100%; background: #080d1a; border: 1px solid var(--border); border-radius: 10px; display: block; }
+    .osi-stack { display: flex; flex-direction: column; gap: 6px; }
+    .osi-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 12px;
+      border-radius: 8px;
+      background: var(--panel-2);
+      border-left: 4px solid var(--cyan);
+      font-size: 13px;
+    }
+    .err { color: var(--rose); font-size: 13px; margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div>
+        <div style="font-size:18px;font-weight:700;">PyNetStack <span class="badge">Python L1–L3 Engine</span></div>
+        <div style="font-size:12px;color:var(--muted);">Interactive Computer Networks Lab — Unit 1 &amp; Unit 2</div>
+      </div>
+    </div>
+    <nav>
+      <button class="tab-btn active" onclick="switchTab('l1', this)">1. OSI &amp; Physical</button>
+      <button class="tab-btn" onclick="switchTab('arq', this)">2. Data Link &amp; ARQ</button>
+      <button class="tab-btn" onclick="switchTab('mac', this)">3. MAC Layer</button>
+      <button class="tab-btn" onclick="switchTab('l3', this)">4. IPv4 / Subnet / IPv6</button>
+      <button class="tab-btn" onclick="switchTab('ping', this)">5. Devices &amp; Ping</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- TAB 1: OSI & PHYSICAL -->
+    <section id="tab-l1" class="section active">
+      <div class="card" style="margin-bottom:18px;">
+        <h2>OSI / TCP-IP &amp; Physical Layer Controls</h2>
+        <div class="controls">
+          <label>Message<input id="l1-text" value="Hi" /></label>
+          <label>Modulation
+            <select id="l1-mod">
+              <option value="ASK">ASK</option>
+              <option value="FSK">FSK</option>
+              <option value="PSK">PSK (BPSK)</option>
+            </select>
+          </label>
+          <label>Topology
+            <select id="l1-topo">
+              <option value="mesh">Full Mesh</option>
+              <option value="star">Star</option>
+              <option value="ring">Ring</option>
+              <option value="bus">Bus</option>
+            </select>
+          </label>
+          <label>Nodes<input id="l1-nodes" type="number" min="2" max="8" value="4" /></label>
+          <label>Hops<input id="l1-hops" type="number" min="1" max="10" value="4" /></label>
+          <button class="run-btn" onclick="runL1()">Simulate L1 &amp; OSI</button>
+        </div>
+        <div id="l1-err" class="err"></div>
+      </div>
+
+      <div class="grid">
+        <div class="card">
+          <h3>Line Coding Waveforms (NRZ-L &amp; Manchester)</h3>
+          <div style="font-size:12px;color:var(--muted);margin-bottom:6px;" id="l1-bits"></div>
+          <svg id="svg-nrz" height="90" viewBox="0 0 600 90"></svg>
+          <div style="height:10px;"></div>
+          <svg id="svg-man" height="90" viewBox="0 0 600 90"></svg>
+          <div style="height:10px;"></div>
+          <svg id="svg-mod" height="90" viewBox="0 0 600 90"></svg>
+        </div>
+
+        <div class="card">
+          <h3>Topology &amp; Circuit vs Packet Switching</h3>
+          <svg id="svg-topo" height="190" viewBox="0 0 360 190"></svg>
+          <div class="metric-row" style="margin-top:12px;" id="l1-switch-metrics"></div>
+        </div>
+
+        <div class="card">
+          <h3>OSI → TCP/IP Layer Mapping</h3>
+          <div class="osi-stack" id="l1-osi"></div>
+        </div>
+
+        <div class="card">
+          <h3>Top-Down Encapsulation (L7 → L1)</h3>
+          <div class="trace-box" id="l1-encap"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: DATA LINK & ARQ -->
+    <section id="tab-arq" class="section">
+      <div class="card" style="margin-bottom:18px;">
+        <h2>Framing, CRC-32 &amp; Sliding Window ARQ Comparator</h2>
+        <div class="controls">
+          <label>Payload Text<input id="arq-text" value="A~B}C" /></label>
+          <label>Bit String<input id="arq-bits" value="01111110111110" /></label>
+          <label>Total Frames<input id="arq-frames" type="number" min="4" max="30" value="12" /></label>
+          <label>Window Size<input id="arq-win" type="number" min="1" max="8" value="4" /></label>
+          <label>Drop Rate (0–0.7)<input id="arq-drop" type="number" step="0.05" min="0" max="0.7" value="0.25" /></label>
+          <button class="run-btn" onclick="runARQ()">Run ARQ Simulation</button>
+        </div>
+        <div id="arq-err" class="err"></div>
+      </div>
+
+      <div class="grid">
+        <div class="card">
+          <h3>Framing (Byte &amp; Bit Stuffing) + CRC-32</h3>
+          <div class="trace-box" id="arq-framing"></div>
+        </div>
+        <div class="card">
+          <h3>ARQ Protocol Efficiency Comparison</h3>
+          <div id="arq-bars"></div>
+        </div>
+      </div>
+      <div class="card" style="margin-top:18px;">
+        <h3>Selective Repeat / Go-Back-N / Stop-and-Wait Trace</h3>
+        <div class="grid" id="arq-logs"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: MAC LAYER -->
+    <section id="tab-mac" class="section">
+      <div class="card" style="margin-bottom:18px;">
+        <h2>Medium Access Control (Random vs Controlled Access)</h2>
+        <div class="controls">
+          <label>Stations<input id="mac-stations" type="number" min="2" max="12" value="6" /></label>
+          <label>Slots<input id="mac-slots" type="number" min="20" max="200" value="100" /></label>
+          <label>Tx Probability<input id="mac-prob" type="number" step="0.05" min="0.05" max="0.5" value="0.15" /></label>
+          <label>Controlled Mode
+            <select id="mac-ctrl">
+              <option value="token-passing">Token Passing</option>
+              <option value="polling">Polling</option>
+            </select>
+          </label>
+          <button class="run-btn" onclick="runMAC()">Simulate MAC</button>
+        </div>
+        <div id="mac-err" class="err"></div>
+      </div>
+
+      <div class="grid">
+        <div class="card">
+          <h3>Random Access: Pure ALOHA, Slotted ALOHA, CSMA/CD</h3>
+          <div id="mac-cards"></div>
+        </div>
+        <div class="card">
+          <h3>Controlled Access (Collision-Free)</h3>
+          <div class="trace-box" id="mac-ctrl-log"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: NETWORK LAYER -->
+    <section id="tab-l3" class="section">
+      <div class="card" style="margin-bottom:18px;">
+        <h2>IPv4 Classful / CIDR, FLSM / VLSM Subnetting &amp; IPv6</h2>
+        <div class="controls">
+          <label>IPv4 CIDR<input id="l3-cidr" value="192.168.10.65/26" /></label>
+          <label>FLSM Base<input id="l3-flsm-base" value="192.168.1.0/24" /></label>
+          <label>Subnets<input id="l3-flsm-cnt" type="number" min="1" max="16" value="4" /></label>
+          <label>VLSM Base<input id="l3-vlsm-base" value="192.168.2.0/24" /></label>
+          <label>VLSM Hosts (comma)<input id="l3-vlsm-hosts" value="50, 20, 10" /></label>
+          <label>IPv6 Address<input id="l3-v6" style="min-width:260px;" value="2001:0db8:0000:0000:0000:ff00:0042:8329" /></label>
+          <button class="run-btn" onclick="runL3()">Calculate Network Layer</button>
+        </div>
+        <div id="l3-err" class="err"></div>
+      </div>
+
+      <div class="grid">
+        <div class="card">
+          <h3>Classful &amp; CIDR Analysis</h3>
+          <div class="metric-row" id="l3-cidr-metrics"></div>
+          <div class="trace-box" id="l3-classful"></div>
+        </div>
+        <div class="card">
+          <h3>IPv6 Inspection</h3>
+          <div class="trace-box" id="l3-v6-box"></div>
+        </div>
+        <div class="card">
+          <h3>FLSM Subnets</h3>
+          <table id="l3-flsm-table"></table>
+        </div>
+        <div class="card">
+          <h3>VLSM Subnets (Largest-First)</h3>
+          <table id="l3-vlsm-table"></table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: DEVICES & PING -->
+    <section id="tab-ping" class="section">
+      <div class="card" style="margin-bottom:18px;">
+        <h2>Virtual Network: DHCP → ARP → Switch → Router (LPM + NAT) → Ping → NAT64 Gateway</h2>
+        <div class="controls">
+          <label>Destination IP<input id="ping-dst" value="198.51.100.25" /></label>
+          <label>Initial TTL<input id="ping-ttl" type="number" min="1" max="128" value="64" /></label>
+          <button class="run-btn" onclick="runPing()">Send End-to-End Ping</button>
+        </div>
+        <svg height="110" viewBox="0 0 820 110" style="margin-top:8px;">
+          <rect x="20" y="25" width="110" height="58" rx="10" fill="#17233d" stroke="#38bdf8"/>
+          <text x="75" y="50" text-anchor="middle" fill="#e2e8f0" font-size="13" font-weight="700">PC-1 (Host)</text>
+          <text x="75" y="68" text-anchor="middle" fill="#34d399" font-size="11">DHCP Client</text>
+          <line x1="130" y1="54" x2="195" y2="54" stroke="#38bdf8" stroke-width="2"/>
+          <rect x="195" y="25" width="130" height="58" rx="10" fill="#17233d" stroke="#a78bfa"/>
+          <text x="260" y="50" text-anchor="middle" fill="#e2e8f0" font-size="13" font-weight="700">SW-1 (Switch)</text>
+          <text x="260" y="68" text-anchor="middle" fill="#a78bfa" font-size="11">L2 MAC Learning</text>
+          <line x1="325" y1="54" x2="390" y2="54" stroke="#a78bfa" stroke-width="2"/>
+          <rect x="390" y="25" width="150" height="58" rx="10" fill="#17233d" stroke="#fbbf24"/>
+          <text x="465" y="50" text-anchor="middle" fill="#e2e8f0" font-size="13" font-weight="700">RTR-EDGE</text>
+          <text x="465" y="68" text-anchor="middle" fill="#fbbf24" font-size="11">L3 LPM + NAT/PAT</text>
+          <line x1="540" y1="54" x2="605" y2="54" stroke="#fbbf24" stroke-width="2"/>
+          <rect x="605" y="25" width="190" height="58" rx="10" fill="#17233d" stroke="#34d399"/>
+          <text x="700" y="50" text-anchor="middle" fill="#e2e8f0" font-size="13" font-weight="700">WEB-SRV + GW-NAT64</text>
+          <text x="700" y="68" text-anchor="middle" fill="#34d399" font-size="11">ICMP Reply &amp; IPv6</text>
+        </svg>
+        <div id="ping-err" class="err"></div>
+      </div>
+
+      <div class="grid">
+        <div class="card">
+          <h3>Live Packet &amp; Protocol Trace</h3>
+          <div class="trace-box" id="ping-trace"></div>
+        </div>
+        <div class="card">
+          <h3>Device State Tables (Switch MAC, ARP, NAT)</h3>
+          <div class="trace-box" id="ping-tables"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    async function postJSON(url, body) {
+      const res = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || "Request failed");
+      return data;
+    }
+
+    function switchTab(id, btn) {
+      document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      document.getElementById("tab-" + id).classList.add("active");
+      btn.classList.add("active");
+    }
+
+    function drawDigitalWave(svgId, label, values, color) {
+      const svg = document.getElementById(svgId);
+      const w = 600, h = 90, mid = 50, amp = 24;
+      if (!values.length) { svg.innerHTML = ""; return; }
+      const step = (w - 20) / values.length;
+      let d = `M 10 ${mid - values[0] * amp}`;
+      for (let i = 0; i < values.length; i++) {
+        const x1 = 10 + i * step;
+        const x2 = 10 + (i + 1) * step;
+        const y = mid - values[i] * amp;
+        d += ` L ${x1} ${y} L ${x2} ${y}`;
+      }
+      svg.innerHTML = `
+        <line x1="10" y1="${mid}" x2="${w - 10}" y2="${mid}" stroke="#253457" stroke-dasharray="4 4"/>
+        <text x="12" y="16" fill="#94a3b8" font-size="11" font-weight="600">${label}</text>
+        <path d="${d}" fill="none" stroke="${color}" stroke-width="2.5"/>
+      `;
+    }
+
+    function drawAnalogWave(svgId, label, samples, color) {
+      const svg = document.getElementById(svgId);
+      const w = 600, h = 90, mid = 52, amp = 26;
+      const step = (w - 20) / Math.max(samples.length - 1, 1);
+      const pts = samples.map((v, i) => `${10 + i * step},${mid - v * amp}`).join(" ");
+      svg.innerHTML = `
+        <line x1="10" y1="${mid}" x2="${w - 10}" y2="${mid}" stroke="#253457" stroke-dasharray="4 4"/>
+        <text x="12" y="16" fill="#94a3b8" font-size="11" font-weight="600">${label}</text>
+        <polyline points="${pts}" fill="none" stroke="${color}" stroke-width="2"/>
+      `;
+    }
+
+    function drawTopology(topo) {
+      const svg = document.getElementById("svg-topo");
+      const names = [...new Set(topo.edges.flat())];
+      const cx = 180, cy = 95, r = 68;
+      const pos = {};
+      names.forEach((n, idx) => {
+        if (n === "CENTER" || n === "BACKBONE") {
+          pos[n] = { x: cx, y: cy };
+        } else {
+          const angle = (2 * Math.PI * idx) / names.length - Math.PI / 2;
+          pos[n] = { x: cx + r * Math.cos(angle), y: cy + r * Math.sin(angle) };
+        }
+      });
+      const lines = topo.edges.map(([a, b]) =>
+        `<line x1="${pos[a].x}" y1="${pos[a].y}" x2="${pos[b].x}" y2="${pos[b].y}" stroke="#38bdf8" stroke-width="1.8" opacity="0.7"/>`
+      ).join("");
+      const nodes = names.map(n => `
+        <circle cx="${pos[n].x}" cy="${pos[n].y}" r="14" fill="#17233d" stroke="#34d399" stroke-width="2"/>
+        <text x="${pos[n].x}" y="${pos[n].y + 4}" text-anchor="middle" fill="#e2e8f0" font-size="10" font-weight="700">${n.slice(0,6)}</text>
+      `).join("");
+      svg.innerHTML = `${lines}${nodes}
+        <text x="12" y="18" fill="#94a3b8" font-size="11">${topo.name} | Links: ${topo.links} | SPOF: ${topo.spof}</text>`;
+    }
+
+    async function runL1() {
+      const err = document.getElementById("l1-err"); err.textContent = "";
+      try {
+        const d = await postJSON("/api/l1", {
+          text: document.getElementById("l1-text").value,
+          modulation: document.getElementById("l1-mod").value,
+          topology: document.getElementById("l1-topo").value,
+          nodes: Number(document.getElementById("l1-nodes").value),
+          hops: Number(document.getElementById("l1-hops").value),
+        });
+        document.getElementById("l1-bits").textContent = `Binary ('${d.text}'): ${d.bits}`;
+        drawDigitalWave("svg-nrz", "NRZ-L (first 16 bits)", d.nrz, "#38bdf8");
+        drawDigitalWave("svg-man", "Manchester IEEE 802.3 (first 16 bits)", d.manchester, "#34d399");
+        drawAnalogWave("svg-mod", `Carrier Modulation: ${d.modulation.scheme} (first 6 bits)`, d.modulation.samples, "#fbbf24");
+        drawTopology(d.topology);
+
+        document.getElementById("l1-switch-metrics").innerHTML = `
+          <div class="metric"><div class="k">Circuit Switching</div><div class="v">${d.switching.circuit.total_ms} ms</div></div>
+          <div class="metric"><div class="k">Packet Switching</div><div class="v">${d.switching.packet.total_ms} ms</div></div>
+        `;
+        document.getElementById("l1-osi").innerHTML = d.osi_map.map(m =>
+          `<div class="osi-item"><span>${m.osi}</span><span style="color:var(--emerald);font-weight:600;">${m.tcpip}</span></div>`
+        ).join("");
+        document.getElementById("l1-encap").innerHTML = d.encapsulation.map(s => `<div class="trace-line">${s}</div>`).join("");
+      } catch (e) { err.textContent = e.message; }
+    }
+
+    async function runARQ() {
+      const err = document.getElementById("arq-err"); err.textContent = "";
+      try {
+        const d = await postJSON("/api/arq", {
+          frame_text: document.getElementById("arq-text").value,
+          bit_input: document.getElementById("arq-bits").value,
+          total_frames: Number(document.getElementById("arq-frames").value),
+          window_size: Number(document.getElementById("arq-win").value),
+          drop_rate: Number(document.getElementById("arq-drop").value),
+        });
+        document.getElementById("arq-framing").innerHTML = `
+          <div class="trace-line"><b>Byte Stuffed:</b> ${d.framing.byte_stuffed}</div>
+          <div class="trace-line"><b>Bit Stuffed:</b> ${d.framing.bit_stuffed}</div>
+          <div class="trace-line"><b>CRC-32:</b> ${d.framing.crc32}</div>
+        `;
+        document.getElementById("arq-bars").innerHTML = d.arq.map(r => `
+          <div style="margin-bottom:12px;">
+            <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px;">
+              <span><b>${r.protocol}</b> (W=${r.window_size}, TX=${r.transmissions}, Retx=${r.retransmissions})</span>
+              <span style="color:var(--emerald);font-weight:700;">Eff ${(r.efficiency * 100).toFixed(1)}%</span>
+            </div>
+            <div class="bar-bg"><div class="bar-fill" style="width:${Math.round(r.efficiency * 100)}%"></div></div>
+          </div>
+        `).join("");
+        document.getElementById("arq-logs").innerHTML = d.arq.map(r => `
+          <div>
+            <div style="font-size:13px;font-weight:700;color:var(--amber);margin-bottom:6px;">${r.protocol}</div>
+            <div class="trace-box">${r.events.map(e => `<div class="trace-line">${e}</div>`).join("")}</div>
+          </div>
+        `).join("");
+      } catch (e) { err.textContent = e.message; }
+    }
+
+    async function runMAC() {
+      const err = document.getElementById("mac-err"); err.textContent = "";
+      try {
+        const d = await postJSON("/api/mac", {
+          stations: Number(document.getElementById("mac-stations").value),
+          slots: Number(document.getElementById("mac-slots").value),
+          tx_prob: Number(document.getElementById("mac-prob").value),
+          controlled_mode: document.getElementById("mac-ctrl").value,
+        });
+        document.getElementById("mac-cards").innerHTML = d.random_access.map(r => `
+          <div style="margin-bottom:12px;padding:10px;background:var(--panel-2);border-radius:10px;border:1px solid var(--border);">
+            <div style="display:flex;justify-content:space-between;margin-bottom:4px;">
+              <b>${r.protocol}</b>
+              <span style="color:var(--emerald);font-weight:700;">Eff ${(r.efficiency * 100).toFixed(1)}%</span>
+            </div>
+            <div style="font-size:12px;color:var(--muted);">Attempts: ${r.attempts} | Successes: ${r.successes} | Collisions: ${r.collisions}</div>
+          </div>
+        `).join("");
+        document.getElementById("mac-ctrl-log").innerHTML = d.controlled_access.map(l => `<div class="trace-line">${l}</div>`).join("");
+      } catch (e) { err.textContent = e.message; }
+    }
+
+    async function runL3() {
+      const err = document.getElementById("l3-err"); err.textContent = "";
+      try {
+        const d = await postJSON("/api/l3", {
+          cidr: document.getElementById("l3-cidr").value,
+          flsm_base: document.getElementById("l3-flsm-base").value,
+          flsm_count: Number(document.getElementById("l3-flsm-cnt").value),
+          vlsm_base: document.getElementById("l3-vlsm-base").value,
+          vlsm_hosts: document.getElementById("l3-vlsm-hosts").value,
+          ipv6: document.getElementById("l3-v6").value,
+        });
+        document.getElementById("l3-cidr-metrics").innerHTML = `
+          <div class="metric"><div class="k">Network ID</div><div class="v">${d.cidr.network_id}</div></div>
+          <div class="metric"><div class="k">Broadcast</div><div class="v">${d.cidr.broadcast_ip}</div></div>
+          <div class="metric"><div class="k">Mask</div><div class="v">${d.cidr.subnet_mask}</div></div>
+          <div class="metric"><div class="k">Usable Hosts</div><div class="v">${d.cidr.usable_hosts}</div></div>
+        `;
+        document.getElementById("l3-classful").innerHTML = `
+          <div class="trace-line"><b>Classful:</b> Class ${d.classful.ip_class} | Default Mask ${d.classful.default_mask} | Private=${d.classful.is_private}</div>
+          <div class="trace-line"><b>Usable Range:</b> ${d.cidr.first_usable} – ${d.cidr.last_usable} (Wildcard ${d.cidr.wildcard_mask})</div>
+        `;
+        document.getElementById("l3-v6-box").innerHTML = `
+          <div class="trace-line"><b>Compressed:</b> ${d.ipv6.compressed}</div>
+          <div class="trace-line"><b>Expanded:</b> ${d.ipv6.expanded}</div>
+          <div class="trace-line"><b>Scope/Type:</b> ${d.ipv6.address_type}</div>
+        `;
+        const renderTable = (rows) => `<tr><th>CIDR</th><th>Range</th><th>Broadcast</th><th>Usable</th></tr>` +
+          rows.map(r => `<tr><td>${r.cidr}</td><td>${r.first_usable}–${r.last_usable}</td><td>${r.broadcast_ip}</td><td>${r.usable_hosts}</td></tr>`).join("");
+        document.getElementById("l3-flsm-table").innerHTML = renderTable(d.flsm);
+        document.getElementById("l3-vlsm-table").innerHTML = renderTable(d.vlsm);
+      } catch (e) { err.textContent = e.message; }
+    }
+
+    async function runPing() {
+      const err = document.getElementById("ping-err"); err.textContent = "";
+      try {
+        const d = await postJSON("/api/ping", {
+          dst_ip: document.getElementById("ping-dst").value,
+          ttl: Number(document.getElementById("ping-ttl").value),
+        });
+        const allLines = [...d.l1_devices, ...d.trace, d.gateway];
+        document.getElementById("ping-trace").innerHTML = allLines.map(l => `<div class="trace-line">${l}</div>`).join("");
+        document.getElementById("ping-tables").innerHTML = `
+          <div class="trace-line"><b>PC-1:</b> IP=${d.pc1.ip}, MAC=${d.pc1.mac}, GW=${d.pc1.gateway}</div>
+          <div class="trace-line"><b>ARP Cache:</b> ${JSON.stringify(d.pc1.arp_cache)}</div>
+          <div class="trace-line"><b>Switch MAC Table:</b> ${JSON.stringify(d.switch_mac_table)}</div>
+          <div class="trace-line"><b>Router NAT Table:</b> ${JSON.stringify(d.nat_table)}</div>
+        `;
+      } catch (e) { err.textContent = e.message; }
+    }
+
+    runL1(); runARQ(); runMAC(); runL3(); runPing();
+  </script>
+</body>
+</html>
