@@ -1,0 +1,133 @@
+# B.Tech CSE Daily Learning
+
+Daily learning, notes, code implementations, practicals, assignments, and academic progress across core Computer Science & Engineering subjects.
+
+This repository serves as a structured, private workspace to organize study materials, lab exercises, and problem-solving work consistently throughout the semester.
+
+---
+
+## Core Subjects
+
+1. **DAA** — Design and Analysis of Algorithms
+2. **Java** — Java Programming & Object-Oriented Programming
+3. **CN** — Computer Networks
+4. **FLA** — Formal Languages & Automata Theory
+5. **MP** — Microprocessors
+6. **SE** — Software Engineering
+
+---
+
+## Repository Structure & Folder Descriptions
+
+```text
+btech-cse-daily-learning/
+├── DAA/
+│   ├── Notes/
+│   ├── Programs/
+│   └── Assignments/
+├── Java/
+│   ├── Basics/
+│   ├── OOP/
+│   ├── Collections/
+│   └── Programs/
+├── CN/
+│   ├── Notes/
+│   ├── Concepts/
+│   └── Practical/
+├── FLA/
+│   ├── Notes/
+│   ├── Automata/
+│   └── Problems/
+├── MP/
+│   ├── Notes/
+│   ├── Programs/
+│   └── Practical/
+├── SE/
+│   ├── Notes/
+│   ├── Diagrams/
+│   └── Case-Studies/
+└── README.md
+```
+
+### Subject-Wise Breakdown
+
+#### 1. Design and Analysis of Algorithms (`DAA/`)
+- `Notes/` — Lecture notes, asymptotic notation, recurrence relations, and algorithm design paradigms.
+- `Programs/` — Implementations of sorting, searching, greedy, dynamic programming, backtracking, and graph algorithms.
+- `Assignments/` — Coursework problem sets and submitted assignment solutions.
+
+#### 2. Java Programming (`Java/`)
+- `Basics/` — Syntax, data types, control flow, arrays, strings, and exception handling.
+- `OOP/` — Classes, objects, inheritance, polymorphism, abstraction, interfaces, and encapsulation.
+- `Collections/` — Java Collections Framework (`List`, `Set`, `Map`, `Queue`, iterators, and generics).
+- `Programs/` — General practice programs, mini-exercises, and lab implementations.
+
+#### 3. Computer Networks (`CN/`)
+- `Notes/` — OSI & TCP/IP models, switching, routing, and protocol notes.
+- `Concepts/` — Topic-focused summaries (IP addressing, subnetting, DNS, HTTP, congestion control).
+- `Practical/` — Lab experiments, packet analysis, socket programming, and network simulation tasks.
+
+#### 4. Formal Languages & Automata (`FLA/`)
+- `Notes/` — Theory of computation concepts, formal grammars, pumping lemma, and Turing machines.
+- `Automata/` — DFA, NFA, epsilon-NFA, PDA, and TM state transition designs and conversions.
+- `Problems/` — Solved practice problems, proofs, and regular expression exercises.
+
+#### 5. Microprocessors (`MP/`)
+- `Notes/` — Architecture, instruction sets, addressing modes, timing diagrams, and interfacing concepts.
+- `Programs/` — Assembly language programs and instruction-level exercises.
+- `Practical/` — Lab manual experiments, kit/simulator programs, and observations.
+
+#### 6. Software Engineering (`SE/`)
+- `Notes/` — SDLC models, requirements engineering, software design, testing, and maintenance notes.
+- `Diagrams/` — UML diagrams (use-case, class, sequence, activity, ER, and DFD).
+- `Case-Studies/` — System design analyses, SRS documents, and real-world software engineering studies.
+
+---
+
+## Daily Learning Progress Tracker
+
+Record each real study session below as you complete work.
+
+### Subject Status
+
+| Subject | Focus Area | Current Status | Last Updated |
+| :--- | :--- | :--- | :--- |
+| DAA | Algorithms & Complexity | Not started | — |
+| Java | Core Java & OOP | Not started | — |
+| CN | Networking & Protocols | Not started | — |
+| FLA | Automata & Formal Grammars | Not started | — |
+| MP | Architecture & Assembly | Not started | — |
+| SE | SDLC & Design | Not started | — |
+
+### Daily Log
+
+| Date (YYYY-MM-DD) | Subject | Topic / Activity | Files Added or Updated |
+| :--- | :--- | :--- | :--- |
+| _YYYY-MM-DD_ | _Subject_ | _Add actual study session here_ | _Path to file(s)_ |
+
+---
+
+## How to Update Daily Progress
+
+1. **Add your work** to the corresponding subject folder (e.g., `DAA/Notes/`, `Java/OOP/`, `MP/Programs/`).
+   - Once you add a real file inside a previously empty folder, you may keep or remove that folder's `.gitkeep` file.
+2. **Update the Daily Learning Progress Tracker** in this `README.md` with the actual date, subject, topic studied, and file paths.
+3. **Stage and commit** your changes using the daily commit convention:
+
+   ```bash
+   git status
+   git add .
+   git commit -m "<type>(<Subject>): <short description>"
+   git push origin main
+   ```
+
+### Daily Commit Convention
+
+Use clear, scoped commit messages:
+
+- `docs(DAA): added time complexity notes`
+- `feat(Java): added OOP programs`
+- `docs(CN): studied TCP/IP model`
+- `study(FLA): practiced DFA problems`
+- `feat(MP): added assembly programs`
+- `docs(SE): added SDLC notes`
