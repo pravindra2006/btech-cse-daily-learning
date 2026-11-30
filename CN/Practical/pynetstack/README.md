@@ -29,7 +29,7 @@ pynetstack/
 ## Topics Covered (Unit 1 & Unit 2)
 
 **Unit 1**
-- Data communication basics, OSI vs TCP/IP reference models, connection-oriented vs connectionless services (`models.py`, [notes](../../Notes/unit1_unit2_fundamentals.md))
+- Data communication basics, OSI vs TCP/IP reference models, connection-oriented vs connectionless services (`models.py`, [Unit 1 notes](../../Notes/unit1_osi_physical_datalink.md), [Unit 2 notes](../../Notes/unit2_mac_network_devices.md))
 - Physical layer: binary representation, NRZ-L and Manchester encoding, simplex/half-duplex/full-duplex links, ASK/FSK/PSK modulation, FDM/TDM/CDMA multiplexing, circuit vs packet switching, transmission media, star/bus/ring/mesh topologies (`physical.py`)
 - Data link layer: MAC addressing, byte and bit stuffing, CRC-32, Stop-and-Wait, Go-Back-N ARQ, Selective Repeat ARQ, sliding window simulation (`datalink.py`)
 
