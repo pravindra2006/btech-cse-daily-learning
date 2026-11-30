@@ -1,27 +1,20 @@
-# Computer Networks — Unit 1 & Unit 2 Study Notes
+# Computer Networks: Unit 1 & Unit 2 Notes
 
-> **Practical Implementation:** [PyNetStack (`CN/Practical/pynetstack`)](../Practical/pynetstack/README.md)
+Related code: [PyNetStack](../Practical/pynetstack/README.md)
 
----
+## Unit 1
 
-## Unit 1: Introduction, Network Models, Physical & Data Link Layers
+### 1. Introduction & Data Communication
+- **Data communication:** Exchange of data between devices over a transmission medium.
+- **5 components:** Message, Sender, Receiver, Transmission Medium, Protocol (syntax, semantics, timing).
+- **Evolution & Internet:** Started with ARPANET (late 1960s, packet switching), standardized around TCP/IP (1983), and scaled globally with DNS, HTTP/WWW, broadband, and IPv6.
+- **Distributed processing:** Splitting computation across multiple networked machines instead of a single system for better reliability and throughput.
 
-### 1. Data Communication & Components
-- **Data Communication:** Exchange of data between two devices via a transmission medium.
-- **5 Components:** Message, Sender, Receiver, Transmission Medium, Protocol (rules governing syntax, semantics, timing).
-- **Historical Development & Internet:**
-  - **1960s (ARPANET):** Packet-switched network by ARPA connecting university mainframes.
-  - **1970s–1983:** TCP/IP developed by Vint Cerf & Bob Kahn; ARPANET adopted TCP/IP in 1983.
-  - **1990s–Present:** World Wide Web (HTTP/HTML), DNS, broadband, IPv6, cloud & distributed computing.
-- **Distributed Processing:** Dividing a task across multiple interconnected computers instead of a single machine (improves reliability, scalability, fault tolerance).
-
----
-
-### 2. Network Models: OSI vs TCP/IP
+### 2. Network Models (OSI & TCP/IP)
 
 ```mermaid
 flowchart LR
-    subgraph OSI["OSI Model (7 Layers)"]
+    subgraph OSI["OSI (7 Layers)"]
         L7["7. Application"]
         L6["6. Presentation"]
         L5["5. Session"]
@@ -30,7 +23,7 @@ flowchart LR
         L2["2. Data Link"]
         L1["1. Physical"]
     end
-    subgraph TCPIP["TCP/IP Model (4 Layers)"]
+    subgraph TCPIP["TCP/IP (4 Layers)"]
         T4["4. Application"]
         T3["3. Transport"]
         T2["2. Internet"]
@@ -45,69 +38,59 @@ flowchart LR
     L1 --> T1
 ```
 
-| Service Type | Characteristics | Example |
-| :--- | :--- | :--- |
-| **Connection-Oriented** | Handshake before transfer, ordered & reliable delivery | TCP, Virtual Circuit |
-| **Connectionless** | Independent packets, no setup, best-effort | UDP, IPv4, Ethernet |
-
----
+- **Connection-oriented service:** Requires connection setup before data transfer; preserves order and reliability (e.g., TCP).
+- **Connectionless service:** Packets/datagrams are sent independently without prior handshake (e.g., UDP, IP).
 
 ### 3. Physical Layer
-- **Functions:** Bit synchronization, bit rate control, physical topology, line coding, transmission mode.
-- **Data Representation & Line Coding:** Binary bitstreams encoded as voltage levels (`NRZ-L`, `Manchester` with mid-bit clock transition).
-- **Transmission Modes:**
-  - **Simplex:** Unidirectional (e.g., keyboard $\rightarrow$ CPU, TV broadcast).
-  - **Half-Duplex:** Bidirectional, one at a time (e.g., walkie-talkie, Ethernet Hub).
-  - **Full-Duplex:** Simultaneous bidirectional (e.g., switched Ethernet, telephone).
-- **Modulation (Digital-to-Analog):** `ASK` (amplitude), `FSK` (frequency), `PSK` (phase).
-- **Multiplexing:** `FDM` (frequency bands + guard bands), `TDM` (time slots), `CDMA` (orthogonal Walsh codes).
+- **Functions:** Bit representation, bit synchronization, line coding, physical topology, transmission mode.
+- **Line coding:** NRZ-L (`1` -> `+V`, `0` -> `-V`), Manchester (mid-bit transition for clock recovery).
+- **Transmission modes:**
+  - *Simplex:* one direction only (keyboard -> host).
+  - *Half-duplex:* both directions, one at a time (walkie-talkie, Ethernet hub).
+  - *Full-duplex:* simultaneous both directions (switched Ethernet).
+- **Modulation (digital to analog):** ASK (amplitude), FSK (frequency), PSK (phase).
+- **Multiplexing:** FDM (frequency bands with guard bands), TDM (time slots), CDMA (orthogonal codes).
 - **Switching:**
-  - **Circuit Switching:** Dedicated physical path, setup delay, constant rate, no per-packet queuing.
-  - **Packet Switching:** Store-and-forward, dynamic bandwidth sharing, no setup delay, variable queuing.
-- **Transmission Media:** Guided (Twisted Pair, Coaxial, Fiber Optic) vs Unguided (Radio/Microwave/Infrared).
-- **Topologies:** Star (hub/switch SPOF), Bus (backbone SPOF), Ring (token/unidirectional SPOF), Mesh ($n(n-1)/2$ links, highest fault tolerance).
+  - *Circuit switching:* dedicated path reserved after setup delay; predictable rate, wasted idle bandwidth.
+  - *Packet switching:* store-and-forward packets share links dynamically; no setup delay, variable queuing delay.
+- **Media:** Guided (Twisted pair, Coaxial, Fiber optic) and Unguided (Radio/Microwave/Infrared).
+- **Topologies:** Star, Bus, Ring, Mesh (`n(n-1)/2` links in full mesh; no single point of failure).
 
----
-
-### 4. Data Link Layer & ARQ Protocols
-- **Functions:** Framing, MAC (48-bit physical) addressing, error detection (CRC-32), flow & error control.
-- **Framing:** Byte stuffing (`FLAG`/`ESC`) and Bit stuffing (insert `0` after five `1`s).
+### 4. Data Link Layer
+- **Functions:** Framing, 48-bit MAC addressing, error detection (CRC), flow and error control.
+- **Framing:** Byte stuffing (`FLAG`/`ESC` bytes) and bit stuffing (insert `0` after five consecutive `1`s).
 - **Sliding Window & ARQ:**
-  - **Stop-and-Wait:** Window size $W_s = 1$; simple, low link utilization on high-BDP links.
-  - **Go-Back-N ARQ:** Sender window $W_s > 1$, receiver window $W_r = 1$; cumulative ACKs; discards out-of-order frames and retransmits from lost frame onward.
-  - **Selective Repeat ARQ:** $W_s = W_r > 1$; receiver buffers out-of-order frames; only lost frames are retransmitted.
+  - *Stop-and-Wait:* `W_s = 1`, waits for ACK after every frame.
+  - *Go-Back-N:* `W_s > 1, W_r = 1`, cumulative ACKs; out-of-order frames are dropped and retransmitted from the lost frame.
+  - *Selective Repeat:* `W_s = W_r > 1`, receiver buffers out-of-order frames; only lost frames are resent.
 
 ---
 
-## Unit 2: MAC Layer, Network Layer & Network Devices
+## Unit 2
 
 ### 5. Medium Access Control (MAC)
-- **Random Access:** Stations contend freely — `Pure ALOHA` ($S_{max} \approx 18.4\%$), `Slotted ALOHA` ($S_{max} \approx 36.8\%$), `CSMA/CD` (sense carrier, detect collision, send jam, binary exponential backoff).
-- **Controlled Access:** Collision-free — `Reservation`, `Polling`, `Token Passing`.
-- **Channelization:** `FDMA`, `TDMA`, `CDMA`.
+- **Random access:** Pure ALOHA (max ~18.4%), Slotted ALOHA (max ~36.8%), CSMA/CD (listen before/while transmitting, jam signal, binary exponential backoff).
+- **Controlled access:** Reservation, Polling, Token Passing (collision-free).
+- **Channelization:** FDMA, TDMA, CDMA.
 
----
-
-### 6. Network Layer: IPv4, IPv6, NAT & Support Protocols
-- **Logical Addressing & IPv4:**
-  - **Classful:** Class A (`/8`), B (`/16`), C (`/24`), D (Multicast), E (Reserved).
-  - **Classless (CIDR) & Subnetting:** Prefix `/n` with FLSM (equal-size subnets) and VLSM (largest-first variable subnets).
-- **NAT / PAT:** Maps private LAN `(IP, port)` to a public WAN `(IP, port)` to conserve IPv4 addresses.
-- **Support Protocols:**
-  - **ARP:** Resolves IPv4 $\rightarrow$ MAC via broadcast request + unicast reply.
-  - **RARP / BOOTP:** Older MAC $\rightarrow$ IP boot lookup (static mapping).
-  - **DHCP:** Dynamic IP, mask, gateway, DNS via **DORA** (Discover, Offer, Request, Ack).
-  - **ICMPv4:** Diagnostics & error reporting (`Echo Request/Reply`, `Time Exceeded`, `Dest Unreachable`).
-- **IPv6:** 128-bit hexadecimal addressing (`::` zero compression); Scopes include Global Unicast (`2000::/3`), Link-Local (`fe80::/10`), Unique Local (`fc00::/7`), Multicast (`ff00::/8`).
-
----
+### 6. Network Layer
+- **IPv4 addressing:**
+  - *Classful:* Class A (`/8`), B (`/16`), C (`/24`), D (multicast), E (reserved).
+  - *Classless (CIDR) & Subnetting:* `/prefix` notation; FLSM creates equal-size subnets, VLSM allocates smallest fitting blocks (largest requirement first).
+- **NAT / PAT:** Translates private LAN `(IP, port)` to a public WAN `(IP, port)`.
+- **Protocols:**
+  - *ARP:* resolves IPv4 -> MAC via broadcast request and unicast reply.
+  - *RARP / BOOTP:* legacy MAC -> IP lookup.
+  - *DHCP:* dynamic IP, mask, gateway, and DNS assignment via DORA (Discover, Offer, Request, Ack).
+  - *ICMPv4:* Echo Request/Reply (`ping`), Time Exceeded (`TTL=0`), Destination Unreachable.
+- **IPv6:** 128-bit hex addresses with `::` zero compression; key prefixes include `2000::/3` (Global Unicast), `fe80::/10` (Link-Local), `fc00::/7` (Unique Local), `ff00::/8` (Multicast).
 
 ### 7. Network Devices
 
-| Device | OSI Layer | Key Behavior | Collision / Broadcast Domain |
+| Device | Layer | Role | Collision / Broadcast Domains |
 | :--- | :--- | :--- | :--- |
-| **Repeater** | Layer 1 | Regenerates attenuated signal | 1 Collision / 1 Broadcast |
-| **Hub** | Layer 1 | Floods frame to all other ports | 1 Collision / 1 Broadcast |
-| **Switch** | Layer 2 | Learns MAC table; forwards per port | Per-port Collision / 1 Broadcast |
-| **Router** | Layer 3 | Routes IP via Longest Prefix Match, decrements TTL, NAT | Separates both domains |
-| **Gateway** | Layer 7 / Multi | Translates between incompatible protocol stacks (e.g., IPv4 $\leftrightarrow$ IPv6) | Bridges separate networks |
+| Repeater | L1 | Regenerates weak signal | 1 collision / 1 broadcast |
+| Hub | L1 | Floods incoming bits to all other ports | 1 collision / 1 broadcast |
+| Switch | L2 | Learns MAC addresses and forwards per port | Separate collision / 1 broadcast |
+| Router | L3 | Routes packets by IP (LPM), decrements TTL, runs NAT | Separates both |
+| Gateway | L7 / Multi | Bridges networks using different protocols (e.g., IPv4/IPv6) | Separates both |

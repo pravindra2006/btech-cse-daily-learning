@@ -94,7 +94,7 @@ Record each real study session below as you complete work.
 | :--- | :--- | :--- | :--- |
 | DAA | Algorithms & Complexity | Not started | — |
 | Java | Core Java & OOP | Not started | — |
-| CN | Networking & Protocols | Unit 1 & 2 Complete (PyNetStack + Web UI + Notes) | 2026-11-30 |
+| CN | Networking & Protocols | Unit 1 & 2 (PyNetStack + Notes) | 2026-11-30 |
 | FLA | Automata & Formal Grammars | Not started | — |
 | MP | Architecture & Assembly | Not started | — |
 | SE | SDLC & Design | Not started | — |
@@ -103,7 +103,7 @@ Record each real study session below as you complete work.
 
 | Date (YYYY-MM-DD) | Subject | Topic / Activity | Files Added or Updated |
 | :--- | :--- | :--- | :--- |
-| 2026-11-30 | CN | **Unit 1 & Unit 2:** Data Communication, OSI & TCP/IP Models, Physical Layer (Line Coding, Duplex, Modulation, Multiplexing, Switching, Media, Topologies), Data Link Layer (MAC, Byte/Bit Framing, Stop-and-Wait, Go-Back-N, Selective Repeat ARQ), MAC Layer (ALOHA, CSMA/CD, Polling, Token Passing), Network Layer (IPv4 Classful/CIDR, FLSM/VLSM, NAT, ICMPv4, ARP/RARP/BOOTP/DHCP, IPv6), & Network Devices (Repeater, Hub, Switch, Router, Gateway) — implemented in [`PyNetStack`](CN/Practical/pynetstack/README.md) with CLI + Interactive Web Dashboard + 11 unit tests | [`CN/Notes/unit1_unit2_fundamentals.md`](CN/Notes/unit1_unit2_fundamentals.md), [`CN/Practical/pynetstack/`](CN/Practical/pynetstack/README.md) |
+| 2026-11-30 | CN | Unit 1 & Unit 2 (OSI/TCP-IP, Physical layer, Framing & ARQ, MAC, IPv4/IPv6 subnetting, NAT, ARP/DHCP, Network devices) + PyNetStack simulator & web UI | [`CN/Notes/unit1_unit2_fundamentals.md`](CN/Notes/unit1_unit2_fundamentals.md), [`CN/Practical/pynetstack/`](CN/Practical/pynetstack/README.md) |
 
 ---
 
