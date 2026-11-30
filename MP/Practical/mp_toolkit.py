@@ -77,6 +77,9 @@ class Sim8085:
             self.regs[op] = byte
 
     def run(self, source: str, max_steps: int = 2000) -> int:
+        return len(self.run_with_trace(source, max_steps=max_steps))
+
+    def run_with_trace(self, source: str, max_steps: int = 2000) -> list[dict[str, object]]:
         instructions: list[str] = []
         labels: dict[str, int] = {}
 
@@ -94,12 +97,12 @@ class Sim8085:
 
         self.pc = 0
         self.halted = False
-        steps = 0
+        trace: list[dict[str, object]] = []
 
         while 0 <= self.pc < len(instructions) and not self.halted:
-            if steps >= max_steps:
+            if len(trace) >= max_steps:
                 raise RuntimeError("8085 execution limit reached (possible infinite loop).")
-            steps += 1
+            pc_before = self.pc
             stmt = instructions[self.pc]
             self.pc += 1
 
@@ -110,7 +113,7 @@ class Sim8085:
             if mnem == "HLT":
                 self.halted = True
             elif mnem == "NOP":
-                continue
+                pass
             elif mnem == "MVI":
                 self._write_op(args[0], _parse_hex(args[1]))
             elif mnem == "MOV":
@@ -168,7 +171,25 @@ class Sim8085:
             elif mnem == "JNC" and self.flags.CY == 0:
                 self.pc = labels[args[0]]
 
-        return steps
+            trace.append(
+                {
+                    "step": len(trace) + 1,
+                    "pc": pc_before,
+                    "instruction": stmt,
+                    "A": f"{self.regs['A']:02X}H",
+                    "HL": f"{self._hl():04X}H",
+                    "C": f"{self.regs['C']:02X}H",
+                    "flags": {
+                        "S": self.flags.S,
+                        "Z": self.flags.Z,
+                        "AC": self.flags.AC,
+                        "P": self.flags.P,
+                        "CY": self.flags.CY,
+                    },
+                }
+            )
+
+        return trace
 
 
 # ---------------------------------------------------------------------------

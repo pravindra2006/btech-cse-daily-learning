@@ -8,6 +8,7 @@ from mp_toolkit import (
     encode_8086_mov_reg_reg,
     relocate_program,
 )
+from mp_web import handle_mp_api
 
 
 class TestMPToolkit(unittest.TestCase):
@@ -73,6 +74,28 @@ class TestMPToolkit(unittest.TestCase):
     def test_8086_instruction_encoding(self) -> None:
         enc = encode_8086_mov_reg_reg("AX", "BX")
         self.assertEqual(enc["hex"], "8B C3")
+
+    def test_mp_web_api(self) -> None:
+        st, body = handle_mp_api("/api/health", {})
+        self.assertEqual(st, 200)
+        self.assertEqual(body["status"], "ok")
+
+        st2, body2 = handle_mp_api(
+            "/api/8085/run",
+            {"program": "MVI A, 25H\nADI 10H\nHLT", "memory": {}, "watch_start": "2000H"},
+        )
+        self.assertEqual(st2, 200)
+        self.assertEqual(body2["registers"]["A"], "35H")
+
+        st3, body3 = handle_mp_api(
+            "/api/8086/segment", {"segment": "2000H", "offset": "1234H", "new_segment": "4500H"}
+        )
+        self.assertEqual(st3, 200)
+        self.assertEqual(body3["addressing"]["physical_address"], "21234H")
+
+        st4, body4 = handle_mp_api("/api/8086/encode", {"dst": "AX", "src": "BX"})
+        self.assertEqual(st4, 200)
+        self.assertEqual(body4["hex"], "8B C3")
 
 
 if __name__ == "__main__":

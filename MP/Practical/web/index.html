@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>8085 &amp; 8086 Microprocessor Interactive Lab</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --panel: #111a2e;
+      --panel-2: #17233d;
+      --border: #253457;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --cyan: #38bdf8;
+      --emerald: #34d399;
+      --amber: #fbbf24;
+      --rose: #fb7185;
+      --violet: #a78bfa;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: radial-gradient(circle at top left, #172546 0%, var(--bg) 55%);
+      color: var(--text);
+      min-height: 100vh;
+    }
+    header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(11, 17, 32, 0.9);
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      padding: 14px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .badge {
+      background: rgba(52, 211, 153, 0.14);
+      color: var(--emerald);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-left: 8px;
+    }
+    nav { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tab-btn {
+      background: var(--panel);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 13px;
+    }
+    .tab-btn.active {
+      background: rgba(56, 189, 248, 0.18);
+      color: var(--cyan);
+      border-color: var(--cyan);
+    }
+    main { max-width: 1240px; margin: 0 auto; padding: 22px; }
+    .section { display: none; }
+    .section.active { display: block; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 18px; }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      box-shadow: 0 10px 28px rgba(0,0,0,0.25);
+    }
+    .card h2, .card h3 { margin: 0 0 12px; font-size: 16px; color: var(--cyan); }
+    .controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; margin-bottom: 12px; }
+    label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--muted); }
+    input, select, textarea {
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 13px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    textarea { width: 100%; min-height: 220px; line-height: 1.5; resize: vertical; }
+    button.run-btn {
+      background: linear-gradient(135deg, #0284c7, #059669);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      padding: 9px 16px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 13px;
+    }
+    .reg-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(85px, 1fr)); gap: 8px; margin-bottom: 12px; }
+    .reg-box {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      text-align: center;
+    }
+    .reg-box .k { font-size: 11px; color: var(--muted); }
+    .reg-box .v { font-size: 16px; font-weight: 700; color: var(--emerald); font-family: monospace; margin-top: 2px; }
+    .flags { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+    .flag-pill {
+      padding: 5px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      font-family: monospace;
+      border: 1px solid var(--border);
+      background: #0b1326;
+      color: var(--muted);
+    }
+    .flag-pill.on { background: rgba(52, 211, 153, 0.2); border-color: var(--emerald); color: var(--emerald); }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    th, td { text-align: left; padding: 7px 9px; border-bottom: 1px solid var(--border); }
+    th { color: var(--muted); font-size: 11px; text-transform: uppercase; }
+    .mem-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; font-family: monospace; font-size: 12px; }
+    .mem-cell { background: #080d1a; border: 1px solid var(--border); padding: 6px 8px; border-radius: 6px; display: flex; justify-content: space-between; }
+    .trace-scroll { max-height: 260px; overflow-y: auto; border: 1px solid var(--border); border-radius: 10px; background: #080d1a; }
+    svg { width: 100%; background: #080d1a; border: 1px solid var(--border); border-radius: 10px; display: block; }
+    .pin-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .pin-row { display: flex; justify-content: space-between; padding: 5px 10px; background: var(--panel-2); border: 1px solid var(--border); border-radius: 6px; font-size: 12px; font-family: monospace; }
+    .pin-row.mode { border-color: var(--amber); background: rgba(251, 191, 36, 0.08); }
+    .err { color: var(--rose); font-size: 13px; margin-top: 6px; }
+    .seg-bar { position: relative; height: 32px; background: #080d1a; border: 1px solid var(--border); border-radius: 8px; margin-top: 12px; overflow: hidden; }
+    .seg-slice { position: absolute; top: 0; bottom: 0; opacity: 0.75; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; color: #0b1120; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <span style="font-size:18px;font-weight:700;">8085 &amp; 8086 Microprocessor Lab</span>
+      <span class="badge">Unit 1 &amp; Unit 2 Live</span>
+    </div>
+    <nav>
+      <button class="tab-btn active" onclick="switchTab('sim8085', this)">1. 8085 Assembly Simulator</button>
+      <button class="tab-btn" onclick="switchTab('arch8085', this)">2. 8085 Architecture &amp; Interrupts</button>
+      <button class="tab-btn" onclick="switchTab('seg8086', this)">3. 8086 BIU/EU &amp; Segmentation</button>
+      <button class="tab-btn" onclick="switchTab('pins8086', this)">4. 8086 Formats, Modes &amp; Pins</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- TAB 1: 8085 SIMULATOR -->
+    <section id="tab-sim8085" class="section active">
+      <div class="grid">
+        <div class="card">
+          <h2>8085 Assembly Editor</h2>
+          <div class="controls">
+            <label>Load Preset
+              <select id="preset-8085" onchange="loadPreset()">
+                <option value="max">Array Maximum (2100H..)</option>
+                <option value="add">8-bit Add with Carry (2000H..)</option>
+                <option value="block">Block Transfer (2300H -> 2400H)</option>
+              </select>
+            </label>
+            <label>Watch Memory Base<input id="watch-start" value="2100H" style="width:95px;"/></label>
+            <button class="run-btn" onclick="run8085()">Run 8085</button>
+          </div>
+          <label>Initial Memory (ADDR=VAL comma-separated)
+            <input id="mem-init" style="width:100%;margin-bottom:10px;" value="2100H=05H, 2101H=14H, 2102H=7AH, 2103H=39H, 2104H=C2H, 2105H=55H" />
+          </label>
+          <textarea id="asm-code"></textarea>
+          <div id="err-8085" class="err"></div>
+        </div>
+
+        <div class="card">
+          <h2>Registers, Flags &amp; Memory Dump</h2>
+          <div class="reg-grid" id="regs-8085"></div>
+          <div class="flags" id="flags-8085"></div>
+          <h3 style="margin-top:8px;">Memory Dump (16 bytes)</h3>
+          <div class="mem-grid" id="mem-8085"></div>
+          <h3 style="margin-top:14px;">Execution Trace</h3>
+          <div class="trace-scroll">
+            <table id="trace-8085"></table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: 8085 ARCHITECTURE & INTERRUPTS -->
+    <section id="tab-arch8085" class="section">
+      <div class="grid">
+        <div class="card">
+          <h2>8085 Internal Architecture</h2>
+          <svg viewBox="0 0 600 320" height="320">
+            <rect x="20" y="20" width="160" height="70" rx="8" fill="#17233d" stroke="#38bdf8"/>
+            <text x="100" y="50" text-anchor="middle" fill="#e2e8f0" font-size="13" font-weight="700">Accumulator (A)</text>
+            <text x="100" y="70" text-anchor="middle" fill="#94a3b8" font-size="11">8-bit Primary Reg</text>
+
+            <rect x="210" y="20" width="160" height="70" rx="8" fill="#17233d" stroke="#34d399"/>
+            <text x="290" y="50" text-anchor="middle" fill="#e2e8f0" font-size="13" font-weight="700">ALU (8-bit)</text>
+            <text x="290" y="70" text-anchor="middle" fill="#94a3b8" font-size="11">Add/Sub/Logic + Flags</text>
+
+            <rect x="400" y="20" width="180" height="70" rx="8" fill="#17233d" stroke="#fbbf24"/>
+            <text x="490" y="48" text-anchor="middle" fill="#e2e8f0" font-size="13" font-weight="700">Flags (5 Active)</text>
+            <text x="490" y="68" text-anchor="middle" fill="#fbbf24" font-size="11">S | Z | AC | P | CY</text>
+
+            <rect x="20" y="120" width="260" height="90" rx="8" fill="#17233d" stroke="#a78bfa"/>
+            <text x="150" y="148" text-anchor="middle" fill="#e2e8f0" font-size="13" font-weight="700">General Purpose Register Array</text>
+            <text x="150" y="170" text-anchor="middle" fill="#a78bfa" font-size="12">B | C  •  D | E  •  H | L</text>
+            <text x="150" y="192" text-anchor="middle" fill="#94a3b8" font-size="11">16-bit Stack Pointer (SP) &amp; PC</text>
+
+            <rect x="310" y="120" width="270" height="90" rx="8" fill="#17233d" stroke="#38bdf8"/>
+            <text x="445" y="148" text-anchor="middle" fill="#e2e8f0" font-size="13" font-weight="700">Instruction Decoder &amp; Control</text>
+            <text x="445" y="170" text-anchor="middle" fill="#94a3b8" font-size="11">IR -> Timing &amp; Control (RD, WR, ALE)</text>
+            <text x="445" y="190" text-anchor="middle" fill="#34d399" font-size="11">Interrupt Ctrl &amp; Serial I/O (SID/SOD)</text>
+
+            <rect x="20" y="240" width="560" height="54" rx="8" fill="#0f172a" stroke="#253457"/>
+            <text x="300" y="264" text-anchor="middle" fill="#38bdf8" font-size="12" font-weight="700">External Buses: A8–A15 (Upper Address) | AD0–AD7 (Multiplexed Addr/Data)</text>
+            <text x="300" y="282" text-anchor="middle" fill="#94a3b8" font-size="11">64 KB Address Space (0000H – FFFFH)</text>
+          </svg>
+        </div>
+
+        <div class="card">
+          <h2>8085 Interrupt Vector &amp; Priority Table</h2>
+          <table>
+            <tr><th>Interrupt</th><th>Priority</th><th>Maskable</th><th>Trigger</th><th>Vector Addr</th></tr>
+            <tr><td><b>TRAP</b></td><td>1 (Highest)</td><td>No</td><td>Edge + Level</td><td><code>0024H</code></td></tr>
+            <tr><td><b>RST 7.5</b></td><td>2</td><td>Yes</td><td>Rising Edge</td><td><code>003CH</code></td></tr>
+            <tr><td><b>RST 6.5</b></td><td>3</td><td>Yes</td><td>High Level</td><td><code>0034H</code></td></tr>
+            <tr><td><b>RST 5.5</b></td><td>4</td><td>Yes</td><td>High Level</td><td><code>002CH</code></td></tr>
+            <tr><td><b>INTR</b></td><td>5 (Lowest)</td><td>Yes</td><td>High Level</td><td>External (<code>INTA</code>)</td></tr>
+          </table>
+          <div style="margin-top:14px;font-size:13px;color:var(--muted);line-height:1.6;">
+            <b>Software Interrupts:</b> <code>RST 0</code> – <code>RST 7</code> jump to <code>n × 8</code> (<code>0000H</code> to <code>0038H</code>).<br/>
+            <b>Masking:</b> Controlled via <code>EI</code>, <code>DI</code>, and <code>SIM</code>/<code>RIM</code> instructions.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: 8086 BIU/EU & SEGMENTATION -->
+    <section id="tab-seg8086" class="section">
+      <div class="grid">
+        <div class="card">
+          <h2>8086 Physical Address &amp; Program Relocation</h2>
+          <div class="controls">
+            <label>Segment (16-bit Hex)<input id="seg-val" value="2000H" /></label>
+            <label>Offset (16-bit Hex)<input id="off-val" value="1234H" /></label>
+            <label>Relocate Segment To<input id="reloc-val" value="4500H" /></label>
+            <button class="run-btn" onclick="run8086Seg()">Compute 20-bit PA</button>
+          </div>
+          <div id="err-seg" class="err"></div>
+          <div class="reg-grid" id="seg-metrics"></div>
+          <div style="font-size:12.5px;color:var(--muted);margin-top:8px;">1 MB Physical Memory Map (<code>00000H</code> – <code>FFFFFH</code>):</div>
+          <div class="seg-bar" id="seg-bar"></div>
+          <div style="font-size:12px;color:var(--muted);margin-top:10px;" id="reloc-note"></div>
+        </div>
+
+        <div class="card">
+          <h2>8086 Pipelined BIU &amp; EU Block Diagram</h2>
+          <svg viewBox="0 0 600 300" height="300">
+            <rect x="20" y="20" width="265" height="255" rx="10" fill="#17233d" stroke="#38bdf8"/>
+            <text x="152" y="44" text-anchor="middle" fill="#38bdf8" font-size="13" font-weight="700">Bus Interface Unit (BIU)</text>
+            <rect x="38" y="60" width="105" height="90" rx="6" fill="#0b1326" stroke="#253457"/>
+            <text x="90" y="82" text-anchor="middle" fill="#e2e8f0" font-size="11" font-weight="700">Segments</text>
+            <text x="90" y="100" text-anchor="middle" fill="#34d399" font-size="11">CS, DS, SS, ES</text>
+            <text x="90" y="122" text-anchor="middle" fill="#fbbf24" font-size="11">IP (Offset)</text>
+
+            <rect x="158" y="60" width="110" height="90" rx="6" fill="#0b1326" stroke="#253457"/>
+            <text x="213" y="86" text-anchor="middle" fill="#e2e8f0" font-size="11" font-weight="700">20-bit Adder</text>
+            <text x="213" y="108" text-anchor="middle" fill="#94a3b8" font-size="10">Seg × 10H + Off</text>
+            <text x="213" y="128" text-anchor="middle" fill="#38bdf8" font-size="10">1 MB Bus</text>
+
+            <rect x="38" y="172" width="230" height="82" rx="6" fill="#0b1326" stroke="#34d399"/>
+            <text x="153" y="198" text-anchor="middle" fill="#34d399" font-size="12" font-weight="700">6-Byte Instruction Queue</text>
+            <text x="153" y="220" text-anchor="middle" fill="#94a3b8" font-size="11">Prefetches opcodes in parallel</text>
+            <text x="153" y="238" text-anchor="middle" fill="#94a3b8" font-size="11">[B1][B2][B3][B4][B5][B6] → EU</text>
+
+            <line x1="285" y1="210" x2="318" y2="210" stroke="#34d399" stroke-width="2.5"/>
+            <polygon points="318,205 328,210 318,215" fill="#34d399"/>
+
+            <rect x="328" y="20" width="252" height="255" rx="10" fill="#17233d" stroke="#a78bfa"/>
+            <text x="454" y="44" text-anchor="middle" fill="#a78bfa" font-size="13" font-weight="700">Execution Unit (EU)</text>
+            <rect x="346" y="60" width="216" height="86" rx="6" fill="#0b1326" stroke="#253457"/>
+            <text x="454" y="82" text-anchor="middle" fill="#e2e8f0" font-size="11" font-weight="700">General Registers (16-bit)</text>
+            <text x="454" y="102" text-anchor="middle" fill="#38bdf8" font-size="11">AX (AH/AL) • BX (BH/BL)</text>
+            <text x="454" y="120" text-anchor="middle" fill="#38bdf8" font-size="11">CX (CH/CL) • DX (DH/DL)</text>
+            <text x="454" y="138" text-anchor="middle" fill="#94a3b8" font-size="10">Pointers/Index: SP, BP, SI, DI</text>
+
+            <rect x="346" y="162" width="216" height="92" rx="6" fill="#0b1326" stroke="#fbbf24"/>
+            <text x="454" y="188" text-anchor="middle" fill="#fbbf24" font-size="12" font-weight="700">16-bit ALU + Control + Flags</text>
+            <text x="454" y="210" text-anchor="middle" fill="#94a3b8" font-size="11">Status: CF, PF, AF, ZF, SF, OF</text>
+            <text x="454" y="230" text-anchor="middle" fill="#94a3b8" font-size="11">Control: TF, IF, DF</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: 8086 ENCODING, ADDRESSING MODES & PINS -->
+    <section id="tab-pins8086" class="section">
+      <div class="grid">
+        <div class="card">
+          <h2>8086 Instruction Format Encoder (MOV Reg, Reg)</h2>
+          <div class="controls">
+            <label>Destination
+              <select id="enc-dst">
+                <option>AX</option><option>BX</option><option>CX</option><option>DX</option>
+                <option>SI</option><option>DI</option><option>AL</option><option>BL</option>
+              </select>
+            </label>
+            <label>Source
+              <select id="enc-src">
+                <option>BX</option><option>AX</option><option>CX</option><option>DX</option>
+                <option>SI</option><option>DI</option><option>AL</option><option>BL</option>
+              </select>
+            </label>
+            <button class="run-btn" onclick="run8086Enc()">Encode</button>
+          </div>
+          <div id="err-enc" class="err"></div>
+          <div class="reg-grid" id="enc-out"></div>
+          <h3 style="margin-top:16px;">8086 Addressing Modes (Sample: DS=2000H, BX=0100H, SI=0020H)</h3>
+          <table>
+            <tr><th>Mode</th><th>Example</th><th>Effective Addr / Physical Addr</th></tr>
+            <tr><td>Immediate</td><td><code>MOV AX, 1234H</code></td><td>Operand inside instruction</td></tr>
+            <tr><td>Register</td><td><code>MOV AX, BX</code></td><td>Inside CPU registers</td></tr>
+            <tr><td>Direct</td><td><code>MOV AX, [0500H]</code></td><td>EA = <code>0500H</code> → PA = <code>20500H</code></td></tr>
+            <tr><td>Reg Indirect</td><td><code>MOV AX, [BX]</code></td><td>EA = <code>0100H</code> → PA = <code>20100H</code></td></tr>
+            <tr><td>Based-Indexed</td><td><code>MOV AX, [BX+SI]</code></td><td>EA = <code>0120H</code> → PA = <code>20120H</code></td></tr>
+            <tr><td>Based-Indexed + Disp</td><td><code>MOV AX, [BX+SI+04H]</code></td><td>EA = <code>0124H</code> → PA = <code>20124H</code></td></tr>
+          </table>
+        </div>
+
+        <div class="card">
+          <h2>8086 40-Pin DIP Signals (Min vs Max Mode)</h2>
+          <div class="controls">
+            <label>Pin 33 (MN/MX) Mode
+              <select id="pin-mode" onchange="renderPins()">
+                <option value="min">MN/MX = 1 (Minimum Mode - Single CPU)</option>
+                <option value="max">MN/MX = 0 (Maximum Mode - 8288 Controller)</option>
+              </select>
+            </label>
+          </div>
+          <div class="pin-grid" id="pin-diagram"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const PRESETS = {
+      max: {
+        watch: "2100H",
+        mem: "2100H=05H, 2101H=14H, 2102H=7AH, 2103H=39H, 2104H=C2H, 2105H=55H",
+        code: `; Find largest element in array (count at 2100H, elements at 2101H..)\n        LXI H, 2100H\n        MOV C, M\n        INX H\n        MOV A, M\n        DCR C\n        JZ DONE\nLOOP:\n        INX H\n        CMP M\n        JNC SKIP\n        MOV A, M\nSKIP:\n        DCR C\n        JNZ LOOP\nDONE:\n        STA 210AH\n        HLT`
+      },
+      add: {
+        watch: "2000H",
+        mem: "2000H=D0H, 2001H=50H",
+        code: `; 8-bit addition with carry: [2000H] + [2001H] -> 2002H (sum), 2003H (carry)\n        LXI H, 2000H\n        MOV A, M\n        INX H\n        ADD M\n        MVI C, 00H\n        JNC STORE\n        INR C\nSTORE:\n        INX H\n        MOV M, A\n        INX H\n        MOV M, C\n        HLT`
+      },
+      block: {
+        watch: "2300H",
+        mem: "2300H=11H, 2301H=22H, 2302H=33H, 2303H=44H",
+        code: `; Copy 4 bytes from 2300H -> 2308H\n        LXI H, 2300H\n        LXI D, 2308H\n        MVI B, 04H\nCOPY:\n        MOV A, M\n        STAX D\n        INX H\n        INX D\n        DCR B\n        JNZ COPY\n        HLT`
+      }
+    };
+
+    function switchTab(id, btn) {
+      document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      document.getElementById("tab-" + id).classList.add("active");
+      btn.classList.add("active");
+    }
+
+    function loadPreset() {
+      const p = PRESETS[document.getElementById("preset-8085").value];
+      document.getElementById("watch-start").value = p.watch;
+      document.getElementById("mem-init").value = p.mem;
+      document.getElementById("asm-code").value = p.code;
+      run8085();
+    }
+
+    async function postJSON(url, body) {
+      const res = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || "Request error");
+      return data;
+    }
+
+    async function run8085() {
+      const err = document.getElementById("err-8085"); err.textContent = "";
+      try {
+        const memObj = {};
+        document.getElementById("mem-init").value.split(",").forEach(pair => {
+          const [k, v] = pair.split("=").map(s => s && s.trim());
+          if (k && v) memObj[k] = v;
+        });
+        const d = await postJSON("/api/8085/run", {
+          program: document.getElementById("asm-code").value,
+          memory: memObj,
+          watch_start: document.getElementById("watch-start").value,
+          watch_len: 16,
+        });
+        const regs = Object.entries(d.registers).concat([["PC", d.pc], ["SP", d.sp], ["Steps", d.steps]]);
+        document.getElementById("regs-8085").innerHTML = regs.map(([k, v]) =>
+          `<div class="reg-box"><div class="k">${k}</div><div class="v">${v}</div></div>`
+        ).join("");
+        document.getElementById("flags-8085").innerHTML = Object.entries(d.flags).map(([k, v]) =>
+          `<div class="flag-pill ${v ? "on" : ""}">${k} = ${v}</div>`
+        ).join("");
+        document.getElementById("mem-8085").innerHTML = d.memory_dump.map(m =>
+          `<div class="mem-cell"><span style="color:var(--muted)">${m.addr}</span><span style="color:var(--cyan);font-weight:700">${m.val}</span></div>`
+        ).join("");
+        document.getElementById("trace-8085").innerHTML =
+          `<tr><th>Step</th><th>Instruction</th><th>A</th><th>HL</th><th>C</th><th>Z/CY</th></tr>` +
+          d.trace.map(t => `<tr><td>${t.step}</td><td><code>${t.instruction}</code></td><td>${t.A}</td><td>${t.HL}</td><td>${t.C}</td><td>Z=${t.flags.Z}, CY=${t.flags.CY}</td></tr>`).join("");
+      } catch (e) { err.textContent = e.message; }
+    }
+
+    async function run8086Seg() {
+      const err = document.getElementById("err-seg"); err.textContent = "";
+      try {
+        const d = await postJSON("/api/8086/segment", {
+          segment: document.getElementById("seg-val").value,
+          offset: document.getElementById("off-val").value,
+          new_segment: document.getElementById("reloc-val").value,
+        });
+        document.getElementById("seg-metrics").innerHTML = `
+          <div class="reg-box"><div class="k">Physical Addr</div><div class="v">${d.addressing.physical_address}</div></div>
+          <div class="reg-box"><div class="k">Seg Window</div><div class="v" style="font-size:13px">${d.addressing.segment_range}</div></div>
+          <div class="reg-box"><div class="k">Relocated PA</div><div class="v" style="color:var(--amber)">${d.relocation.new_physical}</div></div>
+        `;
+        const oldPct = (parseInt(d.addressing.segment.slice(0,4), 16) * 16 / 0xFFFFF) * 100;
+        const newPct = (parseInt(document.getElementById("reloc-val").value.replace(/h/i,""), 16) * 16 / 0xFFFFF) * 100;
+        const widthPct = (65536 / 1048576) * 100;
+        document.getElementById("seg-bar").innerHTML = `
+          <div class="seg-slice" style="left:${Math.min(oldPct,93)}%;width:${widthPct}%;background:var(--cyan);">Orig</div>
+          <div class="seg-slice" style="left:${Math.min(newPct,93)}%;width:${widthPct}%;background:var(--amber);">Reloc</div>
+        `;
+        document.getElementById("reloc-note").textContent =
+          `Offset ${d.relocation.offset} stays unchanged; updating CS moves execution from ${d.relocation.old_physical} to ${d.relocation.new_physical}.`;
+      } catch (e) { err.textContent = e.message; }
+    }
+
+    async function run8086Enc() {
+      const err = document.getElementById("err-enc"); err.textContent = "";
+      try {
+        const d = await postJSON("/api/8086/encode", {
+          dst: document.getElementById("enc-dst").value,
+          src: document.getElementById("enc-src").value,
+        });
+        document.getElementById("enc-out").innerHTML = `
+          <div class="reg-box"><div class="k">Instruction</div><div class="v" style="font-size:14px">${d.instruction}</div></div>
+          <div class="reg-box"><div class="k">Machine Hex</div><div class="v" style="color:var(--amber)">${d.hex}</div></div>
+          <div class="reg-box" style="grid-column:span 2"><div class="k">Binary &amp; Fields</div><div class="v" style="font-size:12px">${d.binary}<br/>${d.fields}</div></div>
+        `;
+      } catch (e) { err.textContent = e.message; }
+    }
+
+    function renderPins() {
+      const isMin = document.getElementById("pin-mode").value === "min";
+      const leftPins = [
+        ["1", "GND"], ["2–16", "AD14–AD0 (Addr/Data)"], ["17", "NMI (Non-maskable)"],
+        ["18", "INTR"], ["19", "CLK"], ["20", "GND"],
+      ];
+      const modePins = isMin
+        ? [["24", "INTA"], ["25", "ALE"], ["26", "DEN"], ["27", "DT/R"], ["28", "M/IO"], ["29", "WR"], ["30", "HLDA"], ["31", "HOLD"]]
+        : [["24", "QS1"], ["25", "QS0"], ["26", "S0"], ["27", "S1"], ["28", "S2"], ["29", "LOCK"], ["30", "RQ/GT1"], ["31", "RQ/GT0"]];
+      const rightPins = [
+        ["40", "VCC (+5V)"], ["39", "AD15"], ["38–35", "A19/S6–A16/S3"],
+        ["34", "BHE/S7"], ["33", isMin ? "MN/MX = 1 (Min)" : "MN/MX = 0 (Max)"], ["32", "RD"],
+        ...modePins, ["23", "TEST"], ["22", "READY"], ["21", "RESET"],
+      ];
+      document.getElementById("pin-diagram").innerHTML = `
+        <div style="display:flex;flex-direction:column;gap:5px;">${leftPins.map(([p, s]) => `<div class="pin-row"><span>Pin ${p}</span><span style="color:var(--cyan)">${s}</span></div>`).join("")}</div>
+        <div style="display:flex;flex-direction:column;gap:5px;">${rightPins.map(([p, s]) => `<div class="pin-row ${Number(p)>=24 && Number(p)<=31 ? "mode" : ""}"><span>Pin ${p}</span><span style="color:${Number(p)>=24 && Number(p)<=31 ? "var(--amber)" : "var(--emerald)"}">${s}</span></div>`).join("")}</div>
+      `;
+    }
+
+    loadPreset();
+    run8086Seg();
+    run8086Enc();
+    renderPins();
+  </script>
+</body>
+</html>
