@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SmartCampus &amp; JVM Sandbox Lab (Java Unit 1 &amp; 2)</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --border: #334155;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --ok: #22c55e;
+      --err: #ef4444;
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
+    body { margin: 0; padding: 24px; background: var(--bg); color: var(--text); }
+    header { max-width: 1120px; margin: 0 auto 20px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+    h1 { margin: 0; font-size: 1.45rem; color: var(--accent); }
+    .pill { background: var(--card); border: 1px solid var(--border); padding: 6px 12px; border-radius: 999px; font-size: 0.85rem; color: var(--muted); }
+    .grid { max-width: 1120px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 16px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
+    .card h2 { margin: 0 0 10px; font-size: 1.05rem; color: #f8fafc; }
+    label { display: block; font-size: 0.8rem; color: var(--muted); margin: 8px 0 4px; }
+    input, select, button { width: 100%; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border); background: #0f172a; color: var(--text); font-size: 0.9rem; }
+    button { margin-top: 10px; background: var(--accent); color: #0f172a; font-weight: 600; cursor: pointer; border: none; }
+    button:hover { opacity: 0.92; }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    pre { background: #0b1120; border: 1px solid var(--border); border-radius: 8px; padding: 10px; font-size: 0.8rem; overflow-x: auto; max-height: 220px; white-space: pre-wrap; margin: 10px 0 0; }
+    .status-ok { color: var(--ok); font-weight: 600; }
+    .status-err { color: var(--err); font-weight: 600; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.82rem; margin-top: 8px; }
+    th, td { text-align: left; padding: 6px; border-bottom: 1px solid var(--border); }
+    th { color: var(--muted); }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>SmartCampus &amp; JVM Sandbox Lab</h1>
+      <div style="font-size:0.85rem;color:var(--muted)">Java Unit 1 &amp; Unit 2 Interactive Assignment (Pure JDK HttpServer)</div>
+    </div>
+    <div class="pill" id="heapPill">Loading JVM stats...</div>
+  </header>
+
+  <div class="grid">
+    <section class="card">
+      <h2>1. OOP Roster &amp; StringTokenizer Ingestion</h2>
+      <label>Pipe-delimited Record (ID|Name|CGPA|Attendance|Semester)</label>
+      <input id="batchInput" value="24CSE5799|Riya Verma|8.85|91|4" />
+      <button onclick="addBatch()">Parse &amp; Add Student</button>
+      <div id="rosterInfo" style="margin-top:8px;font-size:0.82rem;color:var(--muted)"></div>
+      <table>
+        <thead><tr><th>ID</th><th>Name</th><th>Role</th><th>Clr</th></tr></thead>
+        <tbody id="rosterBody"></tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>2. Unit 1 Sandbox Policy Simulator</h2>
+      <label>Principal (CampusMember)</label>
+      <select id="sbMember"></select>
+      <div class="row">
+        <div>
+          <label>CodeSource</label>
+          <select id="sbSource">
+            <option value="remote">Untrusted Remote Applet (Max Clr 2)</option>
+            <option value="local">Signed Local JAR (Max Clr 5)</option>
+          </select>
+        </div>
+        <div>
+          <label>Target Resource</label>
+          <select id="sbResource">
+            <option value="PUBLIC_CATALOG">PUBLIC_CATALOG (1)</option>
+            <option value="LAB_WORKSPACE">LAB_WORKSPACE (2)</option>
+            <option value="STUDENT_RECORDS">STUDENT_RECORDS (3)</option>
+            <option value="LOCAL_FILESYSTEM" selected>LOCAL_FILESYSTEM (4)</option>
+            <option value="SYSTEM_EXEC">SYSTEM_EXEC (5)</option>
+          </select>
+        </div>
+      </div>
+      <button onclick="testSandbox()">Enforce SandboxPolicy</button>
+      <pre id="sbOut">Click "Enforce SandboxPolicy" to test access control.</pre>
+    </section>
+
+    <section class="card">
+      <h2>3. Dynamic Class Loading (Class.forName)</h2>
+      <label>Fully Qualified Class Name</label>
+      <input id="clsInput" value="campus.model.Faculty" />
+      <button onclick="loadClass()">Load Class Explicitly</button>
+      <pre id="clsOut">Inspect Bootstrap / Platform / Application ClassLoaders.</pre>
+    </section>
+
+    <section class="card">
+      <h2>4. Applet 5-State Lifecycle &amp; Inner Classes</h2>
+      <label>Simulate Browser Page Revisit?</label>
+      <select id="revisitSel">
+        <option value="true">Yes (init -> start -> paint -> stop -> start -> paint -> stop -> destroy)</option>
+        <option value="false">No (init -> start -> paint -> stop -> destroy)</option>
+      </select>
+      <button onclick="runApplet()">Run Applet Lifecycle</button>
+      <pre id="appletOut">Click "Run Applet Lifecycle" to trace Member/Local/Anonymous inner classes.</pre>
+    </section>
+
+    <section class="card" style="grid-column: 1 / -1;">
+      <h2>5. Live AuditLogBuffer (Thread-safe StringBuffer &amp; Capacity)</h2>
+      <div id="bufStats" style="font-size:0.84rem;color:var(--accent)"></div>
+      <pre id="logOut"></pre>
+    </section>
+  </div>
+
+  <script>
+    async function refreshState() {
+      const res = await fetch('/api/state');
+      const data = await res.json();
+      document.getElementById('heapPill').textContent = `${data.heap} | Members=${data.totalCreated}`;
+      document.getElementById('rosterInfo').textContent = `Active Roster: ${data.members.length} (Static totalCreated=${data.totalCreated})`;
+      document.getElementById('bufStats').textContent = `StringBuffer length=${data.bufferLength} | capacity=${data.bufferCapacity}`;
+      document.getElementById('logOut').textContent = data.logs;
+
+      const body = document.getElementById('rosterBody');
+      const sel = document.getElementById('sbMember');
+      const prev = sel.value;
+      body.innerHTML = '';
+      sel.innerHTML = '';
+      for (const m of data.members) {
+        body.innerHTML += `<tr><td>${m.id}</td><td>${m.name}</td><td>${m.role}</td><td>${m.clearance}</td></tr>`;
+        sel.innerHTML += `<option value="${m.id}">${m.id} - ${m.name} (Clr ${m.clearance})</option>`;
+      }
+      if (prev) sel.value = prev;
+    }
+
+    async function addBatch() {
+      const val = encodeURIComponent(document.getElementById('batchInput').value);
+      await fetch(`/api/add-batch?record=${val}`);
+      await refreshState();
+    }
+
+    async function testSandbox() {
+      const m = encodeURIComponent(document.getElementById('sbMember').value);
+      const s = encodeURIComponent(document.getElementById('sbSource').value);
+      const r = encodeURIComponent(document.getElementById('sbResource').value);
+      const res = await fetch(`/api/sandbox?memberId=${m}&source=${s}&resource=${r}`);
+      const data = await res.json();
+      const el = document.getElementById('sbOut');
+      el.className = data.allowed ? 'status-ok' : 'status-err';
+      el.textContent = data.message;
+      await refreshState();
+    }
+
+    async function loadClass() {
+      const c = encodeURIComponent(document.getElementById('clsInput').value);
+      const res = await fetch(`/api/classload?className=${c}`);
+      const data = await res.json();
+      const el = document.getElementById('clsOut');
+      el.className = data.ok ? 'status-ok' : 'status-err';
+      el.textContent = data.info;
+      await refreshState();
+    }
+
+    async function runApplet() {
+      const rev = document.getElementById('revisitSel').value;
+      const res = await fetch(`/api/applet?revisit=${rev}`);
+      const data = await res.json();
+      document.getElementById('appletOut').textContent = data.steps.join('\n');
+      await refreshState();
+    }
+
+    refreshState();
+  </script>
+</body>
+</html>

@@ -29,7 +29,8 @@ btech-cse-daily-learning/
 │   ├── Basics/
 │   ├── OOP/
 │   ├── Collections/
-│   └── Programs/
+│   ├── Programs/
+│   └── Assignments/
 ├── CN/
 │   ├── Notes/
 │   ├── Concepts/
@@ -61,6 +62,7 @@ btech-cse-daily-learning/
 - `OOP/` — Classes, objects, inheritance, polymorphism, abstraction, interfaces, and encapsulation.
 - `Collections/` — Java Collections Framework (`List`, `Set`, `Map`, `Queue`, iterators, and generics).
 - `Programs/` — General practice programs, mini-exercises, and lab implementations.
+- `Assignments/` — Coursework assignments and mini-projects.
 
 #### 3. Computer Networks (`CN/`)
 - `Notes/` — OSI & TCP/IP models, switching, routing, and protocol notes.
@@ -103,7 +105,7 @@ Record each real study session below as you complete work.
 
 | Date (YYYY-MM-DD) | Subject | Topic / Activity | Files Added or Updated |
 | :--- | :--- | :--- | :--- |
-| 2026-12-01 | Java | Unit 1 & Unit 2 (Java evolution, compilation/execution, JVM architecture, JVM/JRE/JDK, JAR, naming conventions, data types/casting, operators, JVM security & sandbox model; OOP, memory Stack/Heap/Method area, class loading & execution flow, pass-by-value & wrappers, `this`/`super`, inheritance & overriding, `Object` class, static/dynamic binding, abstract/final, interfaces & role-based inheritance, aggregation/composition, inner/anonymous classes, `StringBuffer`, `StringTokenizer`, applet lifecycle & security) + demo programs | [`Java/Basics/unit1_introduction_jvm_security.md`](Java/Basics/unit1_introduction_jvm_security.md), [`Java/OOP/unit2_oops_inheritance_polymorphism.md`](Java/OOP/unit2_oops_inheritance_polymorphism.md), [`Java/Programs/Unit1BasicsDemo.java`](Java/Programs/Unit1BasicsDemo.java), [`Java/Programs/Unit2OopDemo.java`](Java/Programs/Unit2OopDemo.java) |
+| 2026-12-01 | Java | Unit 1 & Unit 2 (Java evolution, compilation/execution, JVM architecture, JVM/JRE/JDK, JAR, naming conventions, data types/casting, operators, JVM security & sandbox model; OOP, memory Stack/Heap/Method area, class loading & execution flow, pass-by-value & wrappers, `this`/`super`, inheritance & overriding, `Object` class, static/dynamic binding, abstract/final, interfaces & role-based inheritance, aggregation/composition, inner/anonymous classes, `StringBuffer`, `StringTokenizer`, applet lifecycle & security) + demo programs & SmartCampusSystem assignment project | [`Java/Basics/unit1_introduction_jvm_security.md`](Java/Basics/unit1_introduction_jvm_security.md), [`Java/OOP/unit2_oops_inheritance_polymorphism.md`](Java/OOP/unit2_oops_inheritance_polymorphism.md), [`Java/Programs/Unit1BasicsDemo.java`](Java/Programs/Unit1BasicsDemo.java), [`Java/Programs/Unit2OopDemo.java`](Java/Programs/Unit2OopDemo.java), [`Java/Assignments/SmartCampusSystem/`](Java/Assignments/SmartCampusSystem/README.md) |
 | 2026-11-30 | CN | Unit 1 & Unit 2 (OSI/TCP-IP, encapsulation, line coding, multiplexing, switching, framing, CRC, ARQ, ALOHA, CSMA/CD & CA, IPv4/CIDR/VLSM, NAT/PAT, ARP/DHCP/ICMP, IPv6 headers, network devices) + PyNetStack simulator & web UI | [`CN/Notes/unit1_osi_physical_datalink.md`](CN/Notes/unit1_osi_physical_datalink.md), [`CN/Notes/unit2_mac_network_devices.md`](CN/Notes/unit2_mac_network_devices.md), [`CN/Practical/pynetstack/`](CN/Practical/pynetstack/README.md) |
 | 2026-11-30 | MP | Unit 1 & Unit 2 (8085 architecture, pins, flags, addressing modes, interrupts, timing diagrams, assembly programs; 8086 BIU/EU, registers, flags, segmentation, physical address, addressing modes, instruction formats, Min/Max pins, memory banking) + 8085/8086 Python toolkit | [`MP/Notes/8085_microprocessor.md`](MP/Notes/8085_microprocessor.md), [`MP/Notes/8086_microprocessor.md`](MP/Notes/8086_microprocessor.md), [`MP/Programs/8085_assembly_examples.asm`](MP/Programs/8085_assembly_examples.asm), [`MP/Practical/`](MP/Practical/README.md) |
 

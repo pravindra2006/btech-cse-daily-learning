@@ -16,3 +16,8 @@ venv/
 .DS_Store
 .vscode/
 .idea/
+
+# Java build outputs
+*.class
+*.jar
+Java/**/out/
