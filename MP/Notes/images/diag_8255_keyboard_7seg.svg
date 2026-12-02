@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 370" width="900" height="370" font-family="DejaVu Sans, Arial, sans-serif">
+  <rect width="900" height="370" fill="#ffffff"/>
+  <text x="220" y="26" text-anchor="middle" font-size="15" font-weight="bold" fill="#1b5e20">A. 8255 Interfacing 4×4 Matrix Keyboard</text>
+  <text x="680" y="26" text-anchor="middle" font-size="15" font-weight="bold" fill="#1b5e20">B. 8255 Interfacing 7-Segment Display (CC)</text>
+
+  <!-- Left: 8255 -> 4x4 Keyboard -->
+  <rect x="25" y="55" width="120" height="240" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2" rx="6"/>
+  <text x="85" y="82" text-anchor="middle" font-size="13" font-weight="bold" fill="#1b5e20">8255 PPI</text>
+  <text x="85" y="118" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#0d47a1">Port A (Out)</text>
+  <text x="85" y="135" text-anchor="middle" font-size="11" fill="#333">PA0 – PA3</text>
+  <text x="85" y="150" text-anchor="middle" font-size="10.5" fill="#555">(Row Scan)</text>
+  <text x="85" y="220" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#b71c1c">Port B (In)</text>
+  <text x="85" y="237" text-anchor="middle" font-size="11" fill="#333">PB0 – PB3</text>
+  <text x="85" y="252" text-anchor="middle" font-size="10.5" fill="#555">(Col Sense)</text>
+
+  <!-- 4x4 grid -->
+  <line x1="145" y1="95" x2="365" y2="95" stroke="#1565c0" stroke-width="2"/>
+  <line x1="145" y1="130" x2="365" y2="130" stroke="#1565c0" stroke-width="2"/>
+  <line x1="145" y1="165" x2="365" y2="165" stroke="#1565c0" stroke-width="2"/>
+  <line x1="145" y1="200" x2="365" y2="200" stroke="#1565c0" stroke-width="2"/>
+
+  <text x="165" y="90" font-size="10.5" fill="#1565c0">R0</text>
+  <text x="165" y="125" font-size="10.5" fill="#1565c0">R1</text>
+  <text x="165" y="160" font-size="10.5" fill="#1565c0">R2</text>
+  <text x="165" y="195" font-size="10.5" fill="#1565c0">R3</text>
+
+  <line x1="215" y1="75" x2="215" y2="275" stroke="#c62828" stroke-width="2"/>
+  <line x1="260" y1="75" x2="260" y2="275" stroke="#c62828" stroke-width="2"/>
+  <line x1="305" y1="75" x2="305" y2="275" stroke="#c62828" stroke-width="2"/>
+  <line x1="350" y1="75" x2="350" y2="275" stroke="#c62828" stroke-width="2"/>
+
+  <!-- Pull-up resistors to +5V -->
+  <text x="282" y="55" text-anchor="middle" font-size="11" font-weight="bold" fill="#c62828">+5V via 10kΩ Pull-ups (C0..C3)</text>
+  <circle cx="215" cy="95" r="4" fill="#333"/><circle cx="260" cy="95" r="4" fill="#333"/><circle cx="305" cy="95" r="4" fill="#333"/><circle cx="350" cy="95" r="4" fill="#333"/>
+  <circle cx="215" cy="130" r="4" fill="#333"/><circle cx="260" cy="130" r="4" fill="#333"/><circle cx="305" cy="130" r="4" fill="#333"/><circle cx="350" cy="130" r="4" fill="#333"/>
+  <circle cx="215" cy="165" r="4" fill="#333"/><circle cx="260" cy="165" r="4" fill="#333"/><circle cx="305" cy="165" r="4" fill="#333"/><circle cx="350" cy="165" r="4" fill="#333"/>
+  <circle cx="215" cy="200" r="4" fill="#333"/><circle cx="260" cy="200" r="4" fill="#333"/><circle cx="305" cy="200" r="4" fill="#333"/><circle cx="350" cy="200" r="4" fill="#333"/>
+
+  <!-- Route columns back to PB0-PB3 -->
+  <polyline points="215,275 145,275" fill="none" stroke="#c62828" stroke-width="1.5"/>
+  <polyline points="260,260 145,260" fill="none" stroke="#c62828" stroke-width="1.5"/>
+  <polyline points="305,245 145,245" fill="none" stroke="#c62828" stroke-width="1.5"/>
+  <polyline points="350,230 145,230" fill="none" stroke="#c62828" stroke-width="1.5"/>
+  <text x="240" y="330" text-anchor="middle" font-size="11" fill="#333">16 Keys (0–F) at Row/Column intersections</text>
+
+  <!-- Divider -->
+  <line x1="445" y1="20" x2="445" y2="350" stroke="#cfd8dc" stroke-width="2" stroke-dasharray="6,4"/>
+
+  <!-- Right: 8255 -> 7-Segment Display -->
+  <rect x="475" y="55" width="125" height="240" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2" rx="6"/>
+  <text x="537" y="82" text-anchor="middle" font-size="13" font-weight="bold" fill="#1b5e20">8255 PPI</text>
+  <text x="537" y="135" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#0d47a1">Port A (Out)</text>
+  <text x="537" y="155" text-anchor="middle" font-size="11" fill="#333">PA0 → a</text>
+  <text x="537" y="172" text-anchor="middle" font-size="11" fill="#333">PA1 → b</text>
+  <text x="537" y="189" text-anchor="middle" font-size="11" fill="#333">...</text>
+  <text x="537" y="206" text-anchor="middle" font-size="11" fill="#333">PA6 → g</text>
+  <text x="537" y="223" text-anchor="middle" font-size="11" fill="#333">PA7 → dp</text>
+
+  <!-- Lines with 330 ohm resistors -->
+  <line x1="600" y1="110" x2="705" y2="110" stroke="#2e7d32" stroke-width="1.8"/>
+  <line x1="600" y1="135" x2="705" y2="135" stroke="#2e7d32" stroke-width="1.8"/>
+  <line x1="600" y1="160" x2="705" y2="160" stroke="#2e7d32" stroke-width="1.8"/>
+  <line x1="600" y1="185" x2="705" y2="185" stroke="#2e7d32" stroke-width="1.8"/>
+  <line x1="600" y1="210" x2="705" y2="210" stroke="#2e7d32" stroke-width="1.8"/>
+  <line x1="600" y1="235" x2="705" y2="235" stroke="#2e7d32" stroke-width="1.8"/>
+  <line x1="600" y1="260" x2="705" y2="260" stroke="#2e7d32" stroke-width="1.8"/>
+  <rect x="628" y="98" width="48" height="175" fill="#fff8e1" stroke="#f57f17" stroke-width="1.5" rx="4"/>
+  <text x="652" y="180" text-anchor="middle" font-size="11" font-weight="bold" fill="#e65100" transform="rotate(-90 652 180)">330Ω Resistors</text>
+
+  <!-- 7-Segment LED drawing -->
+  <rect x="705" y="75" width="145" height="205" fill="#263238" stroke="#1b5e20" stroke-width="2" rx="8"/>
+  <!-- a -->
+  <rect x="748" y="95" width="55" height="10" fill="#ff5252" rx="3"/>
+  <text x="775" y="90" text-anchor="middle" font-size="11" fill="#fff" font-weight="bold">a</text>
+  <!-- f & b -->
+  <rect x="736" y="108" width="10" height="52" fill="#ff5252" rx="3"/>
+  <text x="726" y="138" font-size="11" fill="#fff" font-weight="bold">f</text>
+  <rect x="805" y="108" width="10" height="52" fill="#ff5252" rx="3"/>
+  <text x="822" y="138" font-size="11" fill="#fff" font-weight="bold">b</text>
+  <!-- g -->
+  <rect x="748" y="163" width="55" height="10" fill="#ff5252" rx="3"/>
+  <text x="775" y="159" text-anchor="middle" font-size="11" fill="#fff" font-weight="bold">g</text>
+  <!-- e & c -->
+  <rect x="736" y="176" width="10" height="52" fill="#ff5252" rx="3"/>
+  <text x="726" y="206" font-size="11" fill="#fff" font-weight="bold">e</text>
+  <rect x="805" y="176" width="10" height="52" fill="#ff5252" rx="3"/>
+  <text x="822" y="206" font-size="11" fill="#fff" font-weight="bold">c</text>
+  <!-- d & dp -->
+  <rect x="748" y="231" width="55" height="10" fill="#ff5252" rx="3"/>
+  <text x="775" y="256" text-anchor="middle" font-size="11" fill="#fff" font-weight="bold">d</text>
+  <circle cx="828" cy="238" r="6" fill="#ff5252"/>
+  <text x="838" y="256" font-size="10.5" fill="#fff">dp</text>
+
+  <!-- Common cathode GND -->
+  <line x1="777" y1="280" x2="777" y2="310" stroke="#333" stroke-width="2"/>
+  <line x1="762" y1="310" x2="792" y2="310" stroke="#333" stroke-width="2"/>
+  <line x1="768" y1="316" x2="786" y2="316" stroke="#333" stroke-width="2"/>
+  <line x1="774" y1="322" x2="780" y2="322" stroke="#333" stroke-width="2"/>
+  <text x="777" y="342" text-anchor="middle" font-size="11" fill="#333">Common Cathode (GND) / Anode (+5V)</text>
+</svg>

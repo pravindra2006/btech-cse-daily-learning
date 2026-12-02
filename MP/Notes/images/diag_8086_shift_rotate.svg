@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 440" width="860" height="440" font-family="DejaVu Sans, Arial, sans-serif">
+  <rect width="860" height="440" fill="#ffffff"/>
+  <text x="430" y="28" text-anchor="middle" font-size="16" font-weight="bold" fill="#1b5e20">8086 Shift &amp; Rotate Instructions (Bit Flow)</text>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1565c0"/>
+    </marker>
+  </defs>
+
+  <!-- Row helper Y positions: 60, 120, 180, 240, 300, 360 -->
+  <!-- 1. SHL / SAL -->
+  <text x="20" y="76" font-size="13" font-weight="bold" fill="#1b5e20">1. SHL / SAL</text>
+  <rect x="175" y="55" width="44" height="32" fill="#ffecb3" stroke="#ef6c00" stroke-width="1.5" rx="3"/>
+  <text x="197" y="76" text-anchor="middle" font-size="12" font-weight="bold">CF</text>
+  <rect x="275" y="55" width="280" height="32" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.5" rx="3"/>
+  <text x="296" y="76" font-size="12" font-weight="bold">MSB</text>
+  <text x="415" y="76" text-anchor="middle" font-size="12">← ← Operand Bits ← ←</text>
+  <text x="534" y="76" text-anchor="middle" font-size="12" font-weight="bold">LSB</text>
+  <rect x="615" y="55" width="44" height="32" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.5" rx="3"/>
+  <text x="637" y="76" text-anchor="middle" font-size="12" font-weight="bold">0</text>
+  <line x1="275" y1="71" x2="225" y2="71" stroke="#1565c0" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="615" y1="71" x2="561" y2="71" stroke="#1565c0" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="680" y="76" font-size="11.5" fill="#444">Multiply by 2</text>
+
+  <!-- 2. SHR -->
+  <text x="20" y="136" font-size="13" font-weight="bold" fill="#1b5e20">2. SHR</text>
+  <rect x="175" y="115" width="44" height="32" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.5" rx="3"/>
+  <text x="197" y="136" text-anchor="middle" font-size="12" font-weight="bold">0</text>
+  <rect x="275" y="115" width="280" height="32" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.5" rx="3"/>
+  <text x="296" y="136" font-size="12" font-weight="bold">MSB</text>
+  <text x="415" y="136" text-anchor="middle" font-size="12">→ → Operand Bits → →</text>
+  <text x="534" y="136" text-anchor="middle" font-size="12" font-weight="bold">LSB</text>
+  <rect x="615" y="115" width="44" height="32" fill="#ffecb3" stroke="#ef6c00" stroke-width="1.5" rx="3"/>
+  <text x="637" y="136" text-anchor="middle" font-size="12" font-weight="bold">CF</text>
+  <line x1="219" y1="131" x2="269" y2="131" stroke="#1565c0" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="555" y1="131" x2="609" y2="131" stroke="#1565c0" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="680" y="136" font-size="11.5" fill="#444">Unsigned ÷ 2</text>
+
+  <!-- 3. SAR -->
+  <text x="20" y="196" font-size="13" font-weight="bold" fill="#1b5e20">3. SAR</text>
+  <rect x="275" y="175" width="280" height="32" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.5" rx="3"/>
+  <text x="296" y="196" font-size="12" font-weight="bold">MSB</text>
+  <text x="415" y="196" text-anchor="middle" font-size="12">→ → Operand Bits → →</text>
+  <text x="534" y="196" text-anchor="middle" font-size="12" font-weight="bold">LSB</text>
+  <rect x="615" y="175" width="44" height="32" fill="#ffecb3" stroke="#ef6c00" stroke-width="1.5" rx="3"/>
+  <text x="637" y="196" text-anchor="middle" font-size="12" font-weight="bold">CF</text>
+  <path d="M 296 175 L 296 162 L 245 162 L 245 191 L 269 191" fill="none" stroke="#1565c0" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="555" y1="191" x2="609" y2="191" stroke="#1565c0" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="680" y="196" font-size="11.5" fill="#444">Signed ÷ 2 (keeps sign)</text>
+
+  <!-- 4. ROL -->
+  <text x="20" y="262" font-size="13" font-weight="bold" fill="#1b5e20">4. ROL</text>
+  <rect x="175" y="241" width="44" height="32" fill="#ffecb3" stroke="#ef6c00" stroke-width="1.5" rx="3"/>
+  <text x="197" y="262" text-anchor="middle" font-size="12" font-weight="bold">CF</text>
+  <rect x="275" y="241" width="280" height="32" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.5" rx="3"/>
+  <text x="296" y="262" font-size="12" font-weight="bold">MSB</text>
+  <text x="415" y="262" text-anchor="middle" font-size="12">← ← Operand Bits ← ←</text>
+  <text x="534" y="262" text-anchor="middle" font-size="12" font-weight="bold">LSB</text>
+  <line x1="275" y1="257" x2="225" y2="257" stroke="#1565c0" stroke-width="2" marker-end="url(#arr)"/>
+  <path d="M 255 257 L 255 228 L 575 228 L 575 257 L 561 257" fill="none" stroke="#1565c0" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="680" y="262" font-size="11.5" fill="#444">MSB → LSB &amp; CF</text>
+
+  <!-- 5. ROR -->
+  <text x="20" y="322" font-size="13" font-weight="bold" fill="#1b5e20">5. ROR</text>
+  <rect x="275" y="301" width="280" height="32" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.5" rx="3"/>
+  <text x="296" y="322" font-size="12" font-weight="bold">MSB</text>
+  <text x="415" y="322" text-anchor="middle" font-size="12">→ → Operand Bits → →</text>
+  <text x="534" y="322" text-anchor="middle" font-size="12" font-weight="bold">LSB</text>
+  <rect x="615" y="301" width="44" height="32" fill="#ffecb3" stroke="#ef6c00" stroke-width="1.5" rx="3"/>
+  <text x="637" y="322" text-anchor="middle" font-size="12" font-weight="bold">CF</text>
+  <line x1="555" y1="317" x2="609" y2="317" stroke="#1565c0" stroke-width="2" marker-end="url(#arr)"/>
+  <path d="M 575 317 L 575 288 L 255 288 L 255 317 L 269 317" fill="none" stroke="#1565c0" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="680" y="322" font-size="11.5" fill="#444">LSB → MSB &amp; CF</text>
+
+  <!-- 6. RCL / RCR -->
+  <text x="20" y="388" font-size="13" font-weight="bold" fill="#1b5e20">6. RCL / RCR</text>
+  <rect x="175" y="367" width="44" height="32" fill="#ffecb3" stroke="#ef6c00" stroke-width="1.5" rx="3"/>
+  <text x="197" y="388" text-anchor="middle" font-size="12" font-weight="bold">CF</text>
+  <rect x="275" y="367" width="280" height="32" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.5" rx="3"/>
+  <text x="296" y="388" font-size="12" font-weight="bold">MSB</text>
+  <text x="415" y="388" text-anchor="middle" font-size="12">↔ ↔ 9-bit / 17-bit Ring ↔ ↔</text>
+  <text x="534" y="388" text-anchor="middle" font-size="12" font-weight="bold">LSB</text>
+  <line x1="275" y1="383" x2="225" y2="383" stroke="#1565c0" stroke-width="2" marker-end="url(#arr)"/>
+  <path d="M 197 399 L 197 422 L 575 422 L 575 383 L 561 383" fill="none" stroke="#1565c0" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="680" y="388" font-size="11.5" fill="#444">Includes CF in ring (RCL shown; RCR reverses)</text>
+</svg>

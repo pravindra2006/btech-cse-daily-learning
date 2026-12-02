@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 310" width="880" height="310" font-family="DejaVu Sans, Arial, sans-serif">
+  <rect width="880" height="310" fill="#ffffff"/>
+  <text x="440" y="28" text-anchor="middle" font-size="16" font-weight="bold" fill="#1b5e20">8086 Machine Instruction Format (1 to 6 Bytes)</text>
+
+  <!-- 6 Byte Boxes -->
+  <!-- Byte 1 -->
+  <rect x="20" y="55" width="150" height="72" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2" rx="4"/>
+  <text x="95" y="75" text-anchor="middle" font-size="12" font-weight="bold" fill="#1b5e20">Byte 1</text>
+  <line x1="20" y1="84" x2="170" y2="84" stroke="#2e7d32" stroke-width="1"/>
+  <line x1="114" y1="84" x2="114" y2="127" stroke="#2e7d32" stroke-width="1"/>
+  <line x1="142" y1="84" x2="142" y2="127" stroke="#2e7d32" stroke-width="1"/>
+  <text x="67" y="109" text-anchor="middle" font-size="12" font-weight="bold" fill="#222">OPCODE (6)</text>
+  <text x="128" y="109" text-anchor="middle" font-size="12" font-weight="bold" fill="#222">D</text>
+  <text x="156" y="109" text-anchor="middle" font-size="12" font-weight="bold" fill="#222">W</text>
+
+  <!-- Byte 2 -->
+  <rect x="178" y="55" width="165" height="72" fill="#e3f2fd" stroke="#1565c0" stroke-width="2" rx="4"/>
+  <text x="260" y="75" text-anchor="middle" font-size="12" font-weight="bold" fill="#0d47a1">Byte 2 (Addressing)</text>
+  <line x1="178" y1="84" x2="343" y2="84" stroke="#1565c0" stroke-width="1"/>
+  <line x1="226" y1="84" x2="226" y2="127" stroke="#1565c0" stroke-width="1"/>
+  <line x1="285" y1="84" x2="285" y2="127" stroke="#1565c0" stroke-width="1"/>
+  <text x="202" y="109" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#222">MOD (2)</text>
+  <text x="255" y="109" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#222">REG (3)</text>
+  <text x="314" y="109" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#222">R/M (3)</text>
+
+  <!-- Byte 3 -->
+  <rect x="351" y="55" width="120" height="72" fill="#fff8e1" stroke="#f57f17" stroke-width="2" rx="4"/>
+  <text x="411" y="75" text-anchor="middle" font-size="12" font-weight="bold" fill="#e65100">Byte 3 (Opt.)</text>
+  <line x1="351" y1="84" x2="471" y2="84" stroke="#f57f17" stroke-width="1"/>
+  <text x="411" y="109" text-anchor="middle" font-size="12" font-weight="bold" fill="#222">Low Disp</text>
+
+  <!-- Byte 4 -->
+  <rect x="479" y="55" width="120" height="72" fill="#fff8e1" stroke="#f57f17" stroke-width="2" rx="4"/>
+  <text x="539" y="75" text-anchor="middle" font-size="12" font-weight="bold" fill="#e65100">Byte 4 (Opt.)</text>
+  <line x1="479" y1="84" x2="599" y2="84" stroke="#f57f17" stroke-width="1"/>
+  <text x="539" y="109" text-anchor="middle" font-size="12" font-weight="bold" fill="#222">High Disp</text>
+
+  <!-- Byte 5 -->
+  <rect x="607" y="55" width="122" height="72" fill="#f3e5f5" stroke="#6a1b9a" stroke-width="2" rx="4"/>
+  <text x="668" y="75" text-anchor="middle" font-size="12" font-weight="bold" fill="#4a148c">Byte 5 (Opt.)</text>
+  <line x1="607" y1="84" x2="729" y2="84" stroke="#6a1b9a" stroke-width="1"/>
+  <text x="668" y="109" text-anchor="middle" font-size="12" font-weight="bold" fill="#222">Low Data</text>
+
+  <!-- Byte 6 -->
+  <rect x="737" y="55" width="122" height="72" fill="#f3e5f5" stroke="#6a1b9a" stroke-width="2" rx="4"/>
+  <text x="798" y="75" text-anchor="middle" font-size="12" font-weight="bold" fill="#4a148c">Byte 6 (Opt.)</text>
+  <line x1="737" y1="84" x2="859" y2="84" stroke="#6a1b9a" stroke-width="1"/>
+  <text x="798" y="109" text-anchor="middle" font-size="12" font-weight="bold" fill="#222">High Data</text>
+
+  <!-- Annotations -->
+  <rect x="20" y="150" width="839" height="142" fill="#fafafa" stroke="#cfd8dc" stroke-width="1.5" rx="6"/>
+  <text x="36" y="174" font-size="12.5" font-weight="bold" fill="#1b5e20">Field Meanings:</text>
+  <text x="36" y="196" font-size="12" fill="#263238">• OPCODE (6 bits): Identifies the operation (e.g., 100010 for MOV reg/mem).</text>
+  <text x="36" y="216" font-size="12" fill="#263238">• D (Direction, 1 bit): D = 1 → REG is Destination; D = 0 → REG is Source.</text>
+  <text x="36" y="236" font-size="12" fill="#263238">• W (Word/Byte, 1 bit): W = 1 → 16-bit word operation; W = 0 → 8-bit byte operation.</text>
+  <text x="36" y="256" font-size="12" fill="#263238">• MOD (2 bits): 00 = Mem (no disp), 01 = Mem + 8-bit disp, 10 = Mem + 16-bit disp, 11 = Register-to-Register.</text>
+  <text x="36" y="276" font-size="12" fill="#263238">• REG (3 bits) &amp; R/M (3 bits): Select register (AX..DI / AL..BH) and memory addressing mode (e.g. [BX+SI]).</text>
+</svg>
