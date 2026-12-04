@@ -1,6 +1,6 @@
 # Java Programming: Unit 1 — Introduction to Java, JVM Architecture & Security
 
-Related notes & code: [Unit 2 Notes (OOP & Polymorphism)](../OOP/unit2_oops_inheritance_polymorphism.md) | [Unit 1 Demo Program](../Programs/Unit1BasicsDemo.java) | [Unit 2 Demo Program](../Programs/Unit2OopDemo.java)
+Related notes & code: [Unit 2 Notes (OOP & Polymorphism)](../OOP/unit2_oops_inheritance_polymorphism.md) | [Unit 3 Notes (Threads, Swing, Packages & Exceptions)](../Notes/unit3_threads_swing_packages_exceptions.md) | [Unit 4 Notes (Collections, JDBC, I/O & Reflection)](../Collections/unit4_collections_jdbc_io_reflection.md) | [Unit 1 Demo Program](../Programs/Unit1BasicsDemo.java)
 
 ---
 

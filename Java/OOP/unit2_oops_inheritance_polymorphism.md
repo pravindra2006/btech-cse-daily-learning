@@ -1,6 +1,6 @@
 # Java Programming: Unit 2 — OOPS, Memory, Inheritance, Polymorphism, Inner Classes & Applets
 
-Related notes & code: [Unit 1 Notes (Basics, JVM & Security)](../Basics/unit1_introduction_jvm_security.md) | [Unit 1 Demo Program](../Programs/Unit1BasicsDemo.java) | [Unit 2 Demo Program](../Programs/Unit2OopDemo.java)
+Related notes & code: [Unit 1 Notes (Basics, JVM & Security)](../Basics/unit1_introduction_jvm_security.md) | [Unit 3 Notes (Threads, Swing, Packages & Exceptions)](../Notes/unit3_threads_swing_packages_exceptions.md) | [Unit 4 Notes (Collections, JDBC, I/O & Reflection)](../Collections/unit4_collections_jdbc_io_reflection.md) | [Unit 2 Demo Program](../Programs/Unit2OopDemo.java)
 
 ---
 

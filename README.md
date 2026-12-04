@@ -28,6 +28,7 @@ btech-cse-daily-learning/
 ├── Java/
 │   ├── Basics/
 │   ├── OOP/
+│   ├── Notes/
 │   ├── Collections/
 │   ├── Programs/
 │   └── Assignments/
@@ -58,9 +59,10 @@ btech-cse-daily-learning/
 - `Assignments/` — Coursework problem sets and submitted assignment solutions.
 
 #### 2. Java Programming (`Java/`)
-- `Basics/` — Syntax, data types, control flow, arrays, strings, and exception handling.
+- `Basics/` — Syntax, data types, control flow, arrays, strings, and JVM architecture.
 - `OOP/` — Classes, objects, inheritance, polymorphism, abstraction, interfaces, and encapsulation.
-- `Collections/` — Java Collections Framework (`List`, `Set`, `Map`, `Queue`, iterators, and generics).
+- `Notes/` — Unit 3 notes covering Multithreading, Swing & AWT, Packages/Scopes, and Exception Handling.
+- `Collections/` — Unit 4 notes covering Java Collections Framework (`List`, `Set`, `Map`, iterators, generics), JDBC, I/O Streams & `RandomAccessFile`, Reflection, and Java 9 features.
 - `Programs/` — General practice programs, mini-exercises, and lab implementations.
 - `Assignments/` — Coursework assignments and mini-projects.
 
@@ -95,7 +97,7 @@ Record each real study session below as you complete work.
 | Subject | Focus Area | Current Status | Last Updated |
 | :--- | :--- | :--- | :--- |
 | DAA | Algorithms & Complexity | Not started | — |
-| Java | Core Java & OOP | Unit 1 & 2 (JVM, Security, OOP, Polymorphism) | 2026-12-01 |
+| Java | Core Java, OOP, Concurrency, GUI & JCF | Unit 1–4 (Full Notes + Runnable Demos) | 2026-12-04 |
 | CN | Networking & Protocols | Unit 1–4 (PyNetStack + Full Notes) | 2026-12-03 |
 | FLA | Automata & Formal Grammars | Not started | — |
 | MP | Architecture, Assembly & Interfacing | Unit 1–4 (8085, 8086 + 8255/8254/8259A/8237) | 2026-12-02 |
@@ -105,6 +107,7 @@ Record each real study session below as you complete work.
 
 | Date (YYYY-MM-DD) | Subject | Topic / Activity | Files Added or Updated |
 | :--- | :--- | :--- | :--- |
+| 2026-12-04 | Java | Unit 3 & Unit 4 (Threads, priority, states, synchronization, `wait`/`notify`/`notifyAll`; Swing & AWT hierarchy, containers, `Graphics`, layout managers, `Insets`/`Dimension`, Delegation Event Model & Adapters; Packages, `CLASSPATH`, `static import`, access scopes & private inheritance; Exception hierarchy, `try`/`catch`/`finally`, `throw`/`throws`, custom exceptions; Collections Framework, `List`/`Set`/`Map`, `Iterator`/`ListIterator`/`Enumeration`, `equals`/`hashCode`, `Comparable`/`Comparator`, Generics, `Properties`; JDBC drivers, Connection Factory, CRUD, `PreparedStatement`, `CallableStatement`, batches, transactions, `ResultSetMetaData`/`DatabaseMetaData`; I/O & Filter/Buffered/Data/`PrintStream` & `RandomAccessFile`; Reflection API, `newInstance`, custom `javap`, Applet viewer, private method invocation, Java 9 features) + runnable demo programs | [`Java/Notes/unit3_threads_swing_packages_exceptions.md`](Java/Notes/unit3_threads_swing_packages_exceptions.md), [`Java/Collections/unit4_collections_jdbc_io_reflection.md`](Java/Collections/unit4_collections_jdbc_io_reflection.md), [`Java/Programs/Unit3ThreadsExceptionsDemo.java`](Java/Programs/Unit3ThreadsExceptionsDemo.java), [`Java/Programs/Unit3SwingEventsDemo.java`](Java/Programs/Unit3SwingEventsDemo.java), [`Java/Programs/Unit4CollectionsIoReflectionDemo.java`](Java/Programs/Unit4CollectionsIoReflectionDemo.java) |
 | 2026-12-03 | CN | Unit 3 & Unit 4 (Routing algorithms: Dijkstra, Flooding, Hierarchical, DVR, LSR; Transport layer: process-to-process, UDP, TCP & 3-way/4-way connection management; Application layer: DNS, Email SMTP/POP3/IMAP/MIME, FTP, HTTP, SNMP; Congestion control, Leaky/Token Bucket, QoS, Scheduling/IntServ/DiffServ; LAN/MAN/WAN: Ethernet, Token Bus, Token Ring, DQDB, Frame Relay, ATM, SONET/SDH; Network security: CIA triad, Active/Passive attacks, Firewalls, Cryptography, Symmetric/AES/DES & Asymmetric/RSA ciphers) | [`CN/Notes/unit3_routing_transport_application.md`](CN/Notes/unit3_routing_transport_application.md), [`CN/Notes/unit4_congestion_qos_networks_security.md`](CN/Notes/unit4_congestion_qos_networks_security.md) |
 | 2026-12-02 | MP | Unit 3 & Unit 4 (8086 instruction timing & bus cycles, machine instruction format, data transfer, arithmetic, branch, looping, NOP/HLT, flag manipulation, logical, shift/rotate, directives & operators, 8086 assembly programs; 8255 PPI, 4x4 keyboard & 7-segment interfacing, 8254/8253 PIT, 8259A PIC, DMA & 8237A controller) with diagrams | [`MP/Notes/unit3_8086_instruction_set.md`](MP/Notes/unit3_8086_instruction_set.md), [`MP/Notes/unit4_interfacing_devices.md`](MP/Notes/unit4_interfacing_devices.md), [`MP/Notes/images/`](MP/Notes/images/) |
 | 2026-12-01 | Java | Unit 1 & Unit 2 (Java evolution, compilation/execution, JVM architecture, JVM/JRE/JDK, JAR, naming conventions, data types/casting, operators, JVM security & sandbox model; OOP, memory Stack/Heap/Method area, class loading & execution flow, pass-by-value & wrappers, `this`/`super`, inheritance & overriding, `Object` class, static/dynamic binding, abstract/final, interfaces & role-based inheritance, aggregation/composition, inner/anonymous classes, `StringBuffer`, `StringTokenizer`, applet lifecycle & security) + demo programs & SmartCampusSystem assignment project | [`Java/Basics/unit1_introduction_jvm_security.md`](Java/Basics/unit1_introduction_jvm_security.md), [`Java/OOP/unit2_oops_inheritance_polymorphism.md`](Java/OOP/unit2_oops_inheritance_polymorphism.md), [`Java/Programs/Unit1BasicsDemo.java`](Java/Programs/Unit1BasicsDemo.java), [`Java/Programs/Unit2OopDemo.java`](Java/Programs/Unit2OopDemo.java), [`Java/Assignments/SmartCampusSystem/`](Java/Assignments/SmartCampusSystem/README.md) |
