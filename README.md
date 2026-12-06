@@ -54,8 +54,8 @@ btech-cse-daily-learning/
 ### Subject-Wise Breakdown
 
 #### 1. Design and Analysis of Algorithms (`DAA/`)
-- `Notes/` — Lecture notes, asymptotic notation, recurrence relations, and algorithm design paradigms.
-- `Programs/` — Implementations of sorting, searching, greedy, dynamic programming, backtracking, and graph algorithms.
+- `Notes/` — Lecture notes covering Unit 3 (Backtracking & Branch and Bound) and Unit 4 (NP-Hard & NP-Complete Problems).
+- `Programs/` — Implementations of Backtracking (N-Queens, Sum of Subsets, Graph Colouring, Hamiltonian Cycles) and LC Branch & Bound (0/1 Knapsack, TSP).
 - `Assignments/` — Coursework problem sets and submitted assignment solutions.
 
 #### 2. Java Programming (`Java/`)
@@ -96,7 +96,7 @@ Record each real study session below as you complete work.
 
 | Subject | Focus Area | Current Status | Last Updated |
 | :--- | :--- | :--- | :--- |
-| DAA | Algorithms & Complexity | Not started | — |
+| DAA | Backtracking, Branch & Bound & Complexity | Unit 3–4 (Full Notes + Runnable Demos) | 2026-12-06 |
 | Java | Core Java, OOP, Concurrency, GUI & JCF | Unit 1–4 (Full Notes + Runnable Demos) | 2026-12-04 |
 | CN | Networking & Protocols | Unit 1–4 (PyNetStack + Full Notes) | 2026-12-03 |
 | FLA | Automata & Formal Grammars | Not started | — |
@@ -107,6 +107,7 @@ Record each real study session below as you complete work.
 
 | Date (YYYY-MM-DD) | Subject | Topic / Activity | Files Added or Updated |
 | :--- | :--- | :--- | :--- |
+| 2026-12-06 | DAA | Unit 3 & Unit 4 (Backtracking: general method, 8-Queens, Sum of Subsets, Graph Colouring, Hamiltonian Cycles; Branch & Bound: FIFO/LIFO/LC method, 0/1 Knapsack, TSP with reduced cost matrix, efficiency considerations; NP-Hard & NP-Complete: P/NP/co-NP/NP-Hard/NPC, polynomial reductions, Cook's theorem, NP-hard graph/scheduling/code-generation problems, simplified NP-hard problems) + runnable Python demos | [`DAA/Notes/unit3_backtracking_branch_and_bound.md`](DAA/Notes/unit3_backtracking_branch_and_bound.md), [`DAA/Notes/unit4_np_hard_np_complete.md`](DAA/Notes/unit4_np_hard_np_complete.md), [`DAA/Programs/unit3_backtracking_demo.py`](DAA/Programs/unit3_backtracking_demo.py), [`DAA/Programs/unit3_branch_and_bound_demo.py`](DAA/Programs/unit3_branch_and_bound_demo.py) |
 | 2026-12-04 | Java | Unit 3 & Unit 4 (Threads, priority, states, synchronization, `wait`/`notify`/`notifyAll`; Swing & AWT hierarchy, containers, `Graphics`, layout managers, `Insets`/`Dimension`, Delegation Event Model & Adapters; Packages, `CLASSPATH`, `static import`, access scopes & private inheritance; Exception hierarchy, `try`/`catch`/`finally`, `throw`/`throws`, custom exceptions; Collections Framework, `List`/`Set`/`Map`, `Iterator`/`ListIterator`/`Enumeration`, `equals`/`hashCode`, `Comparable`/`Comparator`, Generics, `Properties`; JDBC drivers, Connection Factory, CRUD, `PreparedStatement`, `CallableStatement`, batches, transactions, `ResultSetMetaData`/`DatabaseMetaData`; I/O & Filter/Buffered/Data/`PrintStream` & `RandomAccessFile`; Reflection API, `newInstance`, custom `javap`, Applet viewer, private method invocation, Java 9 features) + runnable demo programs | [`Java/Notes/unit3_threads_swing_packages_exceptions.md`](Java/Notes/unit3_threads_swing_packages_exceptions.md), [`Java/Collections/unit4_collections_jdbc_io_reflection.md`](Java/Collections/unit4_collections_jdbc_io_reflection.md), [`Java/Programs/Unit3ThreadsExceptionsDemo.java`](Java/Programs/Unit3ThreadsExceptionsDemo.java), [`Java/Programs/Unit3SwingEventsDemo.java`](Java/Programs/Unit3SwingEventsDemo.java), [`Java/Programs/Unit4CollectionsIoReflectionDemo.java`](Java/Programs/Unit4CollectionsIoReflectionDemo.java) |
 | 2026-12-03 | CN | Unit 3 & Unit 4 (Routing algorithms: Dijkstra, Flooding, Hierarchical, DVR, LSR; Transport layer: process-to-process, UDP, TCP & 3-way/4-way connection management; Application layer: DNS, Email SMTP/POP3/IMAP/MIME, FTP, HTTP, SNMP; Congestion control, Leaky/Token Bucket, QoS, Scheduling/IntServ/DiffServ; LAN/MAN/WAN: Ethernet, Token Bus, Token Ring, DQDB, Frame Relay, ATM, SONET/SDH; Network security: CIA triad, Active/Passive attacks, Firewalls, Cryptography, Symmetric/AES/DES & Asymmetric/RSA ciphers) | [`CN/Notes/unit3_routing_transport_application.md`](CN/Notes/unit3_routing_transport_application.md), [`CN/Notes/unit4_congestion_qos_networks_security.md`](CN/Notes/unit4_congestion_qos_networks_security.md) |
 | 2026-12-02 | MP | Unit 3 & Unit 4 (8086 instruction timing & bus cycles, machine instruction format, data transfer, arithmetic, branch, looping, NOP/HLT, flag manipulation, logical, shift/rotate, directives & operators, 8086 assembly programs; 8255 PPI, 4x4 keyboard & 7-segment interfacing, 8254/8253 PIT, 8259A PIC, DMA & 8237A controller) with diagrams | [`MP/Notes/unit3_8086_instruction_set.md`](MP/Notes/unit3_8086_instruction_set.md), [`MP/Notes/unit4_interfacing_devices.md`](MP/Notes/unit4_interfacing_devices.md), [`MP/Notes/images/`](MP/Notes/images/) |
