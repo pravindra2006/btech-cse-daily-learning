@@ -56,7 +56,7 @@ btech-cse-daily-learning/
 #### 1. Design and Analysis of Algorithms (`DAA/`)
 - `Notes/` — Lecture notes covering Unit 3 (Backtracking & Branch and Bound) and Unit 4 (NP-Hard & NP-Complete Problems), plus Unit 3–4 quick revision sheet & exam Q&A.
 - `Programs/` — Implementations of Backtracking (N-Queens, Sum of Subsets, Graph Colouring, Hamiltonian Cycles), LC Branch & Bound (0/1 Knapsack, TSP), and Unit 3–4 revision practice/reduction verifiers.
-- `Assignments/` — Coursework problem sets and submitted assignment solutions.
+- `Assignments/` — Coursework problem sets, solved Unit 3–4 revision problems & step-by-step traces.
 
 #### 2. Java Programming (`Java/`)
 - `Basics/` — Syntax, data types, control flow, arrays, strings, and JVM architecture.
@@ -96,7 +96,7 @@ Record each real study session below as you complete work.
 
 | Subject | Focus Area | Current Status | Last Updated |
 | :--- | :--- | :--- | :--- |
-| DAA | Backtracking, Branch & Bound & Complexity | Unit 3–4 (Notes, Revision Sheet & Runnable Demos) | 2026-12-10 |
+| DAA | Backtracking, Branch & Bound & Complexity | Unit 3–4 (Notes, Revision Sheet, Solved Problems & Runnable Demos) | 2026-12-13 |
 | Java | Core Java, OOP, Concurrency, GUI & JCF | Unit 1–4 (Notes, Revision Sheet & Runnable Demos) | 2026-12-09 |
 | CN | Networking & Protocols | Unit 1–4 (PyNetStack + Full Notes) | 2026-12-03 |
 | FLA | Automata & Formal Grammars | Not started | — |
@@ -107,6 +107,7 @@ Record each real study session below as you complete work.
 
 | Date (YYYY-MM-DD) | Subject | Topic / Activity | Files Added or Updated |
 | :--- | :--- | :--- | :--- |
+| 2026-12-13 | DAA | Unit 3 & Unit 4 Revision Session (worked 4-Queens trace, Sum of Subsets bounding tree, LC Branch & Bound 0/1 Knapsack & TSP reduced cost matrix traces, and NP-Completeness 2-step proof checklist) | [`DAA/Assignments/unit3_unit4_revision_problems.md`](DAA/Assignments/unit3_unit4_revision_problems.md) |
 | 2026-12-10 | DAA | Unit 3 & Unit 4 Revision (Backtracking bounding rules, 8-Queens, Sum of Subsets, Graph Colouring, Hamiltonian vs Eulerian, FIFO/LIFO/LC Branch & Bound, 0/1 Knapsack & TSP reduced cost matrix, P/NP/co-NP/NP-Hard/NPC, Cook's theorem, graph/scheduling/code-generation reductions, simplified NP-hard boundaries + exam Q&A and integrated practice/verifier script) | [`DAA/Notes/unit3_unit4_revision_sheet.md`](DAA/Notes/unit3_unit4_revision_sheet.md), [`DAA/Programs/unit3_unit4_revision_practice.py`](DAA/Programs/unit3_unit4_revision_practice.py) |
 | 2026-12-09 | Java | Unit 3 & Unit 4 Revision (Multithreading traps, `wait`/`notifyAll` & `synchronized` overriding, Swing/AWT layouts & adapters, packages & access modifiers, exception hierarchy & `finally`, Collections/`equals`-`hashCode`/`Comparable`-`Comparator`/PECS generics, JDBC drivers/`PreparedStatement`/`CallableStatement`/transactions, I/O & `RandomAccessFile`, Reflection private access & Java 9 features + exam Q&A and integrated practice program) | [`Java/Notes/unit3_unit4_revision_sheet.md`](Java/Notes/unit3_unit4_revision_sheet.md), [`Java/Programs/Unit3Unit4RevisionPractice.java`](Java/Programs/Unit3Unit4RevisionPractice.java) |
 | 2026-12-06 | DAA | Unit 3 & Unit 4 (Backtracking: general method, 8-Queens, Sum of Subsets, Graph Colouring, Hamiltonian Cycles; Branch & Bound: FIFO/LIFO/LC method, 0/1 Knapsack, TSP with reduced cost matrix, efficiency considerations; NP-Hard & NP-Complete: P/NP/co-NP/NP-Hard/NPC, polynomial reductions, Cook's theorem, NP-hard graph/scheduling/code-generation problems, simplified NP-hard problems) + runnable Python demos | [`DAA/Notes/unit3_backtracking_branch_and_bound.md`](DAA/Notes/unit3_backtracking_branch_and_bound.md), [`DAA/Notes/unit4_np_hard_np_complete.md`](DAA/Notes/unit4_np_hard_np_complete.md), [`DAA/Programs/unit3_backtracking_demo.py`](DAA/Programs/unit3_backtracking_demo.py), [`DAA/Programs/unit3_branch_and_bound_demo.py`](DAA/Programs/unit3_branch_and_bound_demo.py) |
