@@ -72,9 +72,9 @@ btech-cse-daily-learning/
 - `Practical/` — Lab experiments, packet analysis, PyNetStack simulator, and Unit 3–4 revision practice/simulation scripts.
 
 #### 4. Formal Languages & Automata (`FLA/`)
-- `Notes/` — Theory of computation concepts, formal grammars, pumping lemma, and Turing machines.
-- `Automata/` — DFA, NFA, epsilon-NFA, PDA, and TM state transition designs and conversions.
-- `Problems/` — Solved practice problems, proofs, and regular expression exercises.
+- `Notes/` — Theory of computation concepts, formal grammars, pumping lemma, Turing machines, and Unit 3–4 quick revision sheet & exam Q&A.
+- `Automata/` — DFA, NFA, epsilon-NFA, PDA, and TM state transition designs, plus runnable Unit 3–4 CFG/CYK/PDA/TM/PCP simulators.
+- `Problems/` — Solved Unit 3–4 revision problems (CNF, left-recursion/GNF, PDA traces, Pumping Lemma proofs, TM designs, Rice's theorem & PCP).
 
 #### 5. Microprocessors (`MP/`)
 - `Notes/` — Architecture, instruction sets, addressing modes, timing diagrams, and interfacing concepts.
@@ -99,7 +99,7 @@ Record each real study session below as you complete work.
 | DAA | Backtracking, Branch & Bound & Complexity | Unit 3–4 (Notes, Revision Sheet, Solved Problems & Runnable Demos) | 2026-12-13 |
 | Java | Core Java, OOP, Concurrency, GUI & JCF | Unit 1–4 (Notes, Revision Sheet & Runnable Demos) | 2026-12-09 |
 | CN | Networking & Protocols | Unit 1–4 (PyNetStack, Full Notes, Revision Sheet & Practice Script) | 2026-12-14 |
-| FLA | Automata & Formal Grammars | Not started | — |
+| FLA | Automata & Formal Grammars | Unit 3–4 (Revision Sheet, Solved Problems & Automata Simulators) | 2026-12-14 |
 | MP | Architecture, Assembly & Interfacing | Unit 1–4 (8085, 8086 + 8255/8254/8259A/8237) | 2026-12-02 |
 | SE | SDLC & Design | Not started | — |
 
@@ -107,6 +107,7 @@ Record each real study session below as you complete work.
 
 | Date (YYYY-MM-DD) | Subject | Topic / Activity | Files Added or Updated |
 | :--- | :--- | :--- | :--- |
+| 2026-12-14 | FLA | Unit 3 & Unit 4 Revision (CFG ambiguity/disambiguation, simplification order, CNF/CYK $O(n^3)$ & GNF, CFL Pumping Lemma & closure table, DPDA vs NPDA, Turing Machines & variants, UTM & Church–Turing thesis, Chomsky Hierarchy Types 0–3, Recursive vs RE, Halting Problem, Rice's Theorem & PCP + solved problems & runnable Python simulator) | [`FLA/Notes/unit3_unit4_revision_sheet.md`](FLA/Notes/unit3_unit4_revision_sheet.md), [`FLA/Problems/unit3_unit4_revision_problems.md`](FLA/Problems/unit3_unit4_revision_problems.md), [`FLA/Automata/unit3_unit4_revision_practice.py`](FLA/Automata/unit3_unit4_revision_practice.py) |
 | 2026-12-14 | CN | Unit 3 & Unit 4 Revision (Dijkstra vs DVR/Count-to-Infinity/Poison Reverse, Kamoun–Kleinrock hierarchy, UDP/TCP headers, port numbers, 3-way/4-way handshake & `TIME_WAIT`, DNS/Email/FTP/HTTP/SNMP, Leaky/Token Bucket shaping, TCP `cwnd` Slow Start/AIMD/Reno Fast Recovery, QoS/WFQ/IntServ-DiffServ, IEEE 802.3/802.4/802.5/DQDB, Frame Relay/ATM/SONET STS-1, CIA triad, attacks, firewalls, Caesar & RSA + exam Q&A and runnable simulation/verification script) | [`CN/Notes/unit3_unit4_revision_sheet.md`](CN/Notes/unit3_unit4_revision_sheet.md), [`CN/Practical/unit3_unit4_revision_practice.py`](CN/Practical/unit3_unit4_revision_practice.py) |
 | 2026-12-13 | DAA | Unit 3 & Unit 4 Revision Session (worked 4-Queens trace, Sum of Subsets bounding tree, LC Branch & Bound 0/1 Knapsack & TSP reduced cost matrix traces, and NP-Completeness 2-step proof checklist) | [`DAA/Assignments/unit3_unit4_revision_problems.md`](DAA/Assignments/unit3_unit4_revision_problems.md) |
 | 2026-12-10 | DAA | Unit 3 & Unit 4 Revision (Backtracking bounding rules, 8-Queens, Sum of Subsets, Graph Colouring, Hamiltonian vs Eulerian, FIFO/LIFO/LC Branch & Bound, 0/1 Knapsack & TSP reduced cost matrix, P/NP/co-NP/NP-Hard/NPC, Cook's theorem, graph/scheduling/code-generation reductions, simplified NP-hard boundaries + exam Q&A and integrated practice/verifier script) | [`DAA/Notes/unit3_unit4_revision_sheet.md`](DAA/Notes/unit3_unit4_revision_sheet.md), [`DAA/Programs/unit3_unit4_revision_practice.py`](DAA/Programs/unit3_unit4_revision_practice.py) |
