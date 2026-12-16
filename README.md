@@ -67,14 +67,14 @@ btech-cse-daily-learning/
 - `Assignments/` — Coursework assignments and mini-projects.
 
 #### 3. Computer Networks (`CN/`)
-- `Notes/` — OSI & TCP/IP models, switching, routing, and protocol notes, plus Unit 3–4 quick revision sheet & exam Q&A.
+- `Notes/` — OSI & TCP/IP models, switching, routing, and protocol notes, plus Unit 1–4 quick revision sheets & exam Q&A.
 - `Concepts/` — Topic-focused summaries (IP addressing, subnetting, DNS, HTTP, congestion control).
-- `Practical/` — Lab experiments, packet analysis, PyNetStack simulator, and Unit 3–4 revision practice/simulation scripts.
+- `Practical/` — Lab experiments, packet analysis, PyNetStack simulator, and Unit 1–4 revision practice/simulation scripts.
 
 #### 4. Formal Languages & Automata (`FLA/`)
-- `Notes/` — Theory of computation concepts, formal grammars, pumping lemma, Turing machines, and Unit 3–4 quick revision sheet & exam Q&A.
-- `Automata/` — DFA, NFA, epsilon-NFA, PDA, and TM state transition designs, plus runnable Unit 3–4 CFG/CYK/PDA/TM/PCP simulators.
-- `Problems/` — Solved Unit 3–4 revision problems (CNF, left-recursion/GNF, PDA traces, Pumping Lemma proofs, TM designs, Rice's theorem & PCP).
+- `Notes/` — Theory of computation concepts, formal grammars, pumping lemma, Turing machines, and Unit 1–4 quick revision sheets & exam Q&A.
+- `Automata/` — DFA, NFA, epsilon-NFA, PDA, and TM state transition designs, plus runnable Unit 1–4 FA/CFG/CYK/PDA/TM/PCP simulators.
+- `Problems/` — Solved Unit 1–4 revision problems (subset construction, DFA minimization, Arden's theorem, CNF/GNF, PDA traces, Pumping Lemma proofs, TM designs, Rice's theorem & PCP).
 
 #### 5. Microprocessors (`MP/`)
 - `Notes/` — Architecture, instruction sets, addressing modes, timing diagrams, and interfacing concepts.
@@ -98,8 +98,8 @@ Record each real study session below as you complete work.
 | :--- | :--- | :--- | :--- |
 | DAA | Backtracking, Branch & Bound & Complexity | Unit 3–4 (Notes, Revision Sheet, Solved Problems & Runnable Demos) | 2026-12-13 |
 | Java | Core Java, OOP, Concurrency, GUI & JCF | Unit 1–4 (Notes, Revision Sheet & Runnable Demos) | 2026-12-09 |
-| CN | Networking & Protocols | Unit 1–4 (PyNetStack, Full Notes, Revision Sheet & Practice Script) | 2026-12-14 |
-| FLA | Automata & Formal Grammars | Unit 3–4 (Revision Sheet, Solved Problems & Automata Simulators) | 2026-12-14 |
+| CN | Networking & Protocols | Unit 1–4 (PyNetStack, Full Notes, Unit 1–4 Revision Sheets & Practice Scripts) | 2026-12-16 |
+| FLA | Automata & Formal Grammars | Unit 1–4 (Unit 1–4 Revision Sheets, Solved Problems & Automata Simulators) | 2026-12-16 |
 | MP | Architecture, Assembly & Interfacing | Unit 1–4 (8085, 8086 + 8255/8254/8259A/8237) | 2026-12-02 |
 | SE | SDLC & Design | Not started | — |
 
@@ -107,6 +107,8 @@ Record each real study session below as you complete work.
 
 | Date (YYYY-MM-DD) | Subject | Topic / Activity | Files Added or Updated |
 | :--- | :--- | :--- | :--- |
+| 2026-12-16 | FLA | Unit 1 & Unit 2 Revision (DFA/NFA/$\varepsilon$-NFA & $\varepsilon$-closure subset construction, DFA minimization via partition refinement, Myhill–Nerode theorem, Moore vs. Mealy conversion, RE identities & Arden's theorem, regular grammars, Pumping Lemma for regular languages, closure & decidability + solved problems & runnable Python simulator) | [`FLA/Notes/unit1_unit2_revision_sheet.md`](FLA/Notes/unit1_unit2_revision_sheet.md), [`FLA/Problems/unit1_unit2_revision_problems.md`](FLA/Problems/unit1_unit2_revision_problems.md), [`FLA/Automata/unit1_unit2_revision_practice.py`](FLA/Automata/unit1_unit2_revision_practice.py) |
+| 2026-12-16 | CN | Unit 1 & Unit 2 Revision (OSI vs. TCP/IP PDUs & encapsulation, line coding, Nyquist/Shannon capacity, multiplexing/switching, HDLC bit stuffing, CRC polynomial check, Stop-and-Wait/GBN/SR ARQ efficiency & window bounds, Pure/Slotted ALOHA, CSMA/CD min frame, CSMA/CA, CDMA Walsh codes, IPv4 CIDR/VLSM/NAT/fragmentation, ARP/DHCP/ICMP, IPv6 & L1–L3 devices + exam Q&A and runnable verification script) | [`CN/Notes/unit1_unit2_revision_sheet.md`](CN/Notes/unit1_unit2_revision_sheet.md), [`CN/Practical/unit1_unit2_revision_practice.py`](CN/Practical/unit1_unit2_revision_practice.py) |
 | 2026-12-14 | FLA | Unit 3 & Unit 4 Revision (CFG ambiguity/disambiguation, simplification order, CNF/CYK $O(n^3)$ & GNF, CFL Pumping Lemma & closure table, DPDA vs NPDA, Turing Machines & variants, UTM & Church–Turing thesis, Chomsky Hierarchy Types 0–3, Recursive vs RE, Halting Problem, Rice's Theorem & PCP + solved problems & runnable Python simulator) | [`FLA/Notes/unit3_unit4_revision_sheet.md`](FLA/Notes/unit3_unit4_revision_sheet.md), [`FLA/Problems/unit3_unit4_revision_problems.md`](FLA/Problems/unit3_unit4_revision_problems.md), [`FLA/Automata/unit3_unit4_revision_practice.py`](FLA/Automata/unit3_unit4_revision_practice.py) |
 | 2026-12-14 | CN | Unit 3 & Unit 4 Revision (Dijkstra vs DVR/Count-to-Infinity/Poison Reverse, Kamoun–Kleinrock hierarchy, UDP/TCP headers, port numbers, 3-way/4-way handshake & `TIME_WAIT`, DNS/Email/FTP/HTTP/SNMP, Leaky/Token Bucket shaping, TCP `cwnd` Slow Start/AIMD/Reno Fast Recovery, QoS/WFQ/IntServ-DiffServ, IEEE 802.3/802.4/802.5/DQDB, Frame Relay/ATM/SONET STS-1, CIA triad, attacks, firewalls, Caesar & RSA + exam Q&A and runnable simulation/verification script) | [`CN/Notes/unit3_unit4_revision_sheet.md`](CN/Notes/unit3_unit4_revision_sheet.md), [`CN/Practical/unit3_unit4_revision_practice.py`](CN/Practical/unit3_unit4_revision_practice.py) |
 | 2026-12-13 | DAA | Unit 3 & Unit 4 Revision Session (worked 4-Queens trace, Sum of Subsets bounding tree, LC Branch & Bound 0/1 Knapsack & TSP reduced cost matrix traces, and NP-Completeness 2-step proof checklist) | [`DAA/Assignments/unit3_unit4_revision_problems.md`](DAA/Assignments/unit3_unit4_revision_problems.md) |
