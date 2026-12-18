@@ -2,7 +2,7 @@
 
 Quick-revision guide consolidating the highest-yield models, formulas, protocol rules, subnetting math, comparison tables, and viva/exam questions from **Unit 1** and **Unit 2**.
 
-- Full Unit 1 Notes: [unit1_osi_physical_datalink.md](unit1_osi_physical_datalink.md)
+- Full Unit 1 Notes: [unit1_introduction_models_physical_layer.md](unit1_introduction_models_physical_layer.md) (Intro, OSI/TCP-IP & Physical Layer) · [unit1_osi_physical_datalink.md](unit1_osi_physical_datalink.md) (OSI, Physical & Data Link)
 - Full Unit 2 Notes: [unit2_mac_network_devices.md](unit2_mac_network_devices.md)
 - Unit 1–2 Simulator: [PyNetStack README](../Practical/pynetstack/README.md)
 - Integrated Unit 1–2 Practice & Verification Script: [unit1_unit2_revision_practice.py](../Practical/unit1_unit2_revision_practice.py)

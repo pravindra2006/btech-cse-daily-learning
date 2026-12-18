@@ -1,6 +1,6 @@
 # Computer Networks: Unit 1 — Reference Models, Physical Layer & Data Link Layer
 
-Related code: [PyNetStack Simulator](../Practical/pynetstack/README.md) | [Unit 2 Notes](./unit2_mac_network_devices.md)
+Related code: [Unit 1 Full Syllabus Notes (Intro, Models & Physical Layer)](./unit1_introduction_models_physical_layer.md) | [PyNetStack Simulator](../Practical/pynetstack/README.md) | [Unit 2 Notes](./unit2_mac_network_devices.md)
 
 ---
 
