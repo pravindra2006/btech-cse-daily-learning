@@ -1,4 +1,4 @@
-# Computer Networks: Unit 1 — Introduction, Network Models & Physical Layer
+# Computer Networks: Unit 1 — Introduction, Network Models, Physical Layer & Data Link Layer
 
 Related links: [Unit 1–2 Detailed Link & Protocol Notes](./unit1_osi_physical_datalink.md) | [Unit 1–2 Revision Sheet](./unit1_unit2_revision_sheet.md) | [Unit 2 Notes](./unit2_mac_network_devices.md) | [PyNetStack Simulator](../Practical/pynetstack/README.md)
 
@@ -9,7 +9,8 @@ Related links: [Unit 1–2 Detailed Link & Protocol Notes](./unit1_osi_physical_
 1. **Introduction:** [Data Communication](#1-data-communication) · [Components](#2-components-of-data-communication) · [Computer Networks & Historical Development](#3-computer-networks-and-historical-development) · [Distributed Processing](#4-distributed-processing) · [The Internet](#5-the-internet)
 2. **Network Models:** [OSI Reference Model](#6-osi-reference-model-7-layers) · [TCP/IP Model](#7-tcpip-model) · [OSI vs. TCP/IP Comparison](#8-osi-vs-tcpip-comparison)
 3. **Physical Layer:** [Physical Layer Functions](#9-physical-layer-functions) · [Data Representation](#10-data-representation) · [Simplex, Half-Duplex & Full-Duplex](#11-simplex-half-duplex-and-full-duplex-transmission) · [Modulation & Multiplexing](#12-modulation-and-multiplexing) · [Packet & Circuit Switching](#13-packet-and-circuit-switching) · [Transmission Media](#14-transmission-media) · [Network Topologies](#15-network-topologies) · [Connectionless & Connection-Oriented Services](#16-connectionless-and-connection-oriented-services)
-4. **Exam Prep:** [High-Yield Exam & Viva Q&A](#17-high-yield-exam--viva-qa)
+4. **Data Link Layer:** [Functions & Services](#17-data-link-layer-functions-and-services) · [MAC Addressing](#18-mac-addressing) · [Framing](#19-framing) · [Sliding Window Protocol](#20-sliding-window-protocol) · [Stop-and-Wait ARQ](#21-stop-and-wait-arq) · [Go-Back-N ARQ](#22-go-back-n-gbn-arq) · [Selective Repeat ARQ](#23-selective-repeat-sr-arq)
+5. **Exam Prep:** [High-Yield Exam & Viva Q&A](#24-high-yield-exam--viva-qa)
 
 ---
 
@@ -500,9 +501,261 @@ Modeled after the **postal system**—each message/packet is routed **independen
 
 ---
 
-# Part D: High-Yield Exam & Viva Q&A
+# Part D: Data Link Layer
 
-## 17. High-Yield Exam & Viva Q&A
+The **Data Link Layer (Layer 2)** transforms the raw physical transmission facility into a reliable (or well-delimited) **node-to-node (hop-to-hop)** link between directly connected devices on the same network segment.
+
+---
+
+## 17. Data Link Layer Functions and Services
+
+### IEEE 802 Sublayers of the Data Link Layer
+```text
+┌────────────────────────────────────────────────────────┐
+│           Network Layer (Layer 3 — IP Packet)          │
+├────────────────────────────────────────────────────────┤
+│  2b. LLC (Logical Link Control — IEEE 802.2)           │
+│      Network-layer multiplexing, flow & error control  │
+├────────────────────────────────────────────────────────┤
+│  2a. MAC (Medium Access Control)                       │
+│      Framing, MAC addressing, channel access (CSMA)    │
+├────────────────────────────────────────────────────────┤
+│           Physical Layer (Layer 1 — Raw Bits)          │
+└────────────────────────────────────────────────────────┘
+```
+
+### Core Functions of the Data Link Layer
+1. **Framing:** Groups raw Physical-layer bit streams into discrete, recognizable units called **frames** by adding headers and trailers.
+2. **Physical (MAC) Addressing:** Adds the source and destination **MAC addresses** so frames reach the right interface on the local link (and the next-hop router if destined elsewhere).
+3. **Flow Control:** Prevents a fast sender from overwhelming a slow receiver's buffer capacity (Stop-and-Wait, Sliding Window).
+4. **Error Control:** Detects and/or corrects bit errors introduced by physical noise using trailers (Parity, Checksum, **CRC**) and triggers retransmission of lost/damaged frames via **ARQ (Automatic Repeat Request)**.
+5. **Access Control:** When multiple devices share a broadcast link, MAC protocols decide which device transmits at any instant to avoid or resolve collisions.
+
+### Three Services Provided to the Network Layer
+1. **Unacknowledged Connectionless Service:**
+   - Source sends independent frames without prior connection setup or receiver ACKs.
+   - Lost frames are not recovered at Layer 2 (left to upper layers like TCP).
+   - **Use case:** Low-error-rate wired LANs (classic **Ethernet IEEE 802.3**) and real-time voice.
+2. **Acknowledged Connectionless Service:**
+   - Still no logical connection setup, **but each frame is individually acknowledged** (`ACK`); unacknowledged frames are retransmitted after timeout.
+   - **Use case:** Unreliable/noisy **wireless LANs (IEEE 802.11 Wi-Fi)**.
+3. **Acknowledged Connection-Oriented Service:**
+   - Most reliable Layer 2 service: establishes a connection before transfer, numbers every frame, guarantees **in-order, duplicate-free delivery**, and releases the connection afterward.
+   - **Use case:** Long-distance unreliable WAN links (e.g., **HDLC** Asynchronous Balanced Mode, legacy X.25/LAPB).
+
+---
+
+## 18. MAC Addressing
+
+A **MAC (Media Access Control) address** (also called a **Physical Address** or **Burned-In Address / BIA**) is a **48-bit (6-byte)** hardware identifier assigned to a Network Interface Card (NIC).
+
+### Format & Bit Structure
+Written as 12 hexadecimal digits separated by colons or hyphens, e.g., `00:1A:2B:3C:4D:5E`:
+
+```text
+ ◄────────── 24 bits (3 Bytes) ──────────► ◄────────── 24 bits (3 Bytes) ──────────►
+┌─────────────────────────────────────────┬─────────────────────────────────────────┐
+│    OUI (Organizationally Unique ID)     │     Vendor-Assigned NIC Specific ID     │
+│        Assigned to Manufacturer         │         Unique Serial per Card          │
+└─────────────────────────────────────────┴─────────────────────────────────────────┘
+  Byte 0: [ b7 b6 b5 b4 b3 b2 | U/L | I/G ]
+                                 │     └── LSB: 0 = Unicast, 1 = Multicast/Broadcast
+                                 └──────── 2nd LSB: 0 = Universally Administered (Burned-in)
+                                                    1 = Locally Administered (Software-set)
+```
+
+### Types of MAC Addresses
+| Type | Identification Rule | Meaning / Scope | Example |
+| :--- | :--- | :--- | :--- |
+| **Unicast** | LSB of 1st byte = `0` (even hex digit) | Identifies **one specific NIC** on the LAN | `00:1A:2B:3C:4D:5E` (`0x00` ends in `0`) |
+| **Multicast** | LSB of 1st byte = `1` (odd hex digit) | Targets a **group of subscribing NICs** | `01:00:5E:00:00:01` (IPv4 multicast) |
+| **Broadcast** | All 48 bits = `1` | Targets **every NIC** in the local broadcast domain | `FF:FF:FF:FF:FF:FF` |
+
+### MAC Address vs. IP Address
+| Feature | MAC Address (Layer 2) | IP Address (Layer 3) |
+| :--- | :--- | :--- |
+| **Size** | 48 bits (6 bytes, hex) | 32 bits (IPv4) or 128 bits (IPv6) |
+| **Scope** | **Local / Hop-to-hop** (changes at every router) | **End-to-end** across networks |
+| **Hierarchy** | Flat (hardware/vendor tied) | Hierarchical (Network ID + Host ID) |
+| **Assignment** | Burned into NIC by manufacturer | Assigned dynamically (DHCP) or statically by admin |
+| **Resolution** | **ARP** maps IPv4 $\to$ MAC on local subnet | **DNS** maps Domain Name $\to$ IP |
+
+---
+
+## 19. Framing
+
+Framing breaks a continuous stream of bits from the Physical Layer into discrete frames so the receiver knows exactly where each frame **starts and ends**.
+
+### 1. Character Count
+- A field in the frame header specifies the total number of bytes/characters in the frame.
+- **Drawback:** If a single bit error corrupts the count value, the receiver loses synchronization for **all subsequent frames**—rarely used alone.
+
+### 2. Flag Bytes with Byte (Character) Stuffing
+- Each frame begins and ends with a special **`FLAG`** byte.
+- **Problem:** What if the `FLAG` byte pattern appears naturally inside binary payload data?
+- **Solution (Stuffing):** Sender inserts a special escape byte (**`ESC`**) before any accidental `FLAG` in the payload—and also inserts **`ESC`** before any literal `ESC` in the payload. Receiver strips the inserted `ESC` bytes.
+
+```text
+Original Data : [ A ] [ FLAG ] [ ESC ] [ B ]
+Stuffed Frame : [FLAG] [ A ] [ESC][FLAG] [ESC][ESC] [ B ] [FLAG]
+```
+
+### 3. Flag Pattern with Bit Stuffing (HDLC / PPP)
+- Works at the bit level (independent of 8-bit character sizes). Frame delimiter is **`01111110`** (six consecutive `1`s).
+- **Sender Rule:** Whenever **five consecutive `1`s (`11111`)** appear in the payload, automatically stuff a **`0`** bit immediately after them.
+- **Receiver Rule:** Whenever five consecutive `1`s are seen:
+  - Followed by `0` $\implies$ **delete the `0`** (unstuff).
+  - Followed by `10` $\implies$ it is the **`01111110` frame boundary flag**.
+
+```text
+Original Payload : 0 1 1 1 1 1 1 0 1 1 1 1 1 0 1
+Stuffed Bits     : 0 1 1 1 1 1[0]1 0 1 1 1 1 1[0]0 1
+```
+
+### 4. Physical Layer Coding Violations
+- Uses invalid/unused signal patterns in the physical line code to delimit frames (requires no stuffing).
+- Example: In **Manchester encoding**, every valid bit has a mid-bit transition (`High->Low` or `Low->High`). Holding the signal `High-High` or `Low-Low` for a full bit period acts as an unambiguous frame start/end delimiter (used in IEEE 802.5 Token Ring / FDDI).
+
+---
+
+## 20. Sliding Window Protocol
+
+In simple **Stop-and-Wait**, the sender transmits one frame and waits an entire round-trip time ($2 T_p$) for an `ACK`. On high-bandwidth, long-distance links ($a = \frac{T_p}{T_t} \gg 1$), the link stays idle most of the time.
+
+**Sliding Window Protocol** solves this via **pipelining**: the sender can transmit multiple frames back-to-back without waiting for individual ACKs, up to a limit called the **window size**.
+
+### Core Mechanics
+- **Sequence Numbers:** With an $m$-bit sequence field, sequence numbers range from $0$ to $2^m - 1$ (wrapping modulo $2^m$).
+- **Sender Window ($W_S$):** Tracks frames already sent (unacknowledged) plus frames eligible to send next. Window **slides forward** when an `ACK` arrives for the oldest unacknowledged frame (`send_base`).
+- **Receiver Window ($W_R$):** Tracks sequence numbers the receiver is currently willing to accept. Window **slides forward** as contiguous in-order frames are delivered to the Network layer.
+- **Piggybacking:** In bidirectional communication, instead of sending a separate tiny `ACK` frame, the receiver delays briefly and **attaches the `ACK` inside the header of its next outgoing data frame**—reducing bandwidth and frame overhead.
+
+```text
+Sender Sequence Space (m = 3 bits => seq 0..7):
+  ... [ 0  1  2 ] [ 3  4  5  6 ] [ 7  0  1 ... ]
+       ACKed       ▲          ▲    Not yet allowed
+               send_base   next_seq
+               ◄── Window W_s = 4 ──►
+```
+
+The three classic ARQ protocols (**Stop-and-Wait**, **Go-Back-N**, and **Selective Repeat**) are specific instances of the Sliding Window framework.
+
+---
+
+## 21. Stop-and-Wait ARQ
+
+Simplest sliding window protocol where **$W_S = 1$** and **$W_R = 1$**. Sender transmits **1 frame**, starts a timer, and waits for its `ACK` before sending the next frame.
+
+### Working & Edge Cases
+- Uses **1-bit sequence numbers** (`0` and `1` $\implies 2$ distinct states).
+- **Lost Frame:** Timer expires at sender $\implies$ sender retransmits the same frame.
+- **Lost / Delayed ACK:** Timer expires $\implies$ sender retransmits frame `0`; receiver sees it already got frame `0` (expects `1`), **discards the duplicate**, and resends `ACK 1`.
+
+```mermaid
+sequenceDiagram
+    participant S as Sender (Ws=1)
+    participant R as Receiver (Wr=1)
+    S->>R: Frame 0
+    Note over R: Received OK, expect 1
+    R-->>S: ACK 1
+    S->>R: Frame 1
+    Note over R: Frame 1 Lost!
+    Note over S: Timeout expires
+    S->>R: Frame 1 (Retransmit)
+    Note over R: Received OK, expect 0
+    R-->>S: ACK 0
+```
+
+### Formulas
+Let $T_t = \dfrac{\text{Frame Size } (L)}{\text{Bandwidth } (B)}$, $T_p = \dfrac{\text{Distance } (d)}{\text{Propagation Speed } (v)}$, and $a = \dfrac{T_p}{T_t}$:
+$$\text{Total Cycle Time} = T_t + 2 T_p + T_{\text{ack}} \approx T_t + 2 T_p$$
+$$\text{Efficiency } (\eta) = \frac{T_t}{T_t + 2 T_p} = \frac{1}{1 + 2a}, \qquad \text{Effective Throughput} = \eta \times B$$
+
+- **Pros:** Extremely simple, negligible buffer/state requirement.
+- **Cons:** Terrible utilization when $a$ is large (e.g., satellite or high-speed fiber links).
+
+---
+
+## 22. Go-Back-N (GBN) ARQ
+
+Sender can pipeline up to **$N$ unacknowledged frames** ($W_S = N$), while the receiver accepts frames **strictly in order** ($W_R = 1$, zero out-of-order buffering).
+
+### Key Rules
+1. **Cumulative Acknowledgments:** `ACK k` confirms that all frames up to $k - 1$ arrived safely and the receiver now expects frame $k$.
+2. **Receiver Discards Out-of-Order Frames:** If frame `2` is lost, and frames `3, 4` arrive, the receiver **discards `3` and `4`** and keeps resending `ACK 2` (or remains silent).
+3. **Go-Back-N Retransmission:** When the timer for frame `2` expires at the sender, the sender **goes back to frame `2`** and retransmits `2, 3, 4, ...` (all frames in the current window from the lost frame onward).
+
+```text
+Sender (Ws = 4)                        Receiver (Wr = 1)
+  ── Frame 0 ──────────────────────►  Accept 0, send ACK 1
+  ── Frame 1 ──────────────────────►  Accept 1, send ACK 2
+  ── Frame 2 ──── X (Lost)
+  ── Frame 3 ──────────────────────►  Out of order (expect 2) -> DISCARD!
+  ── Frame 4 ──────────────────────►  Out of order (expect 2) -> DISCARD!
+  [Timeout for Frame 2]
+  ── Frame 2 (Retransmit) ─────────►  Accept 2, send ACK 3
+  ── Frame 3 (Retransmit) ─────────►  Accept 3, send ACK 4
+  ── Frame 4 (Retransmit) ─────────►  Accept 4, send ACK 5
+```
+
+### Window Size Constraint: Why $W_S \le 2^m - 1$?
+- With $m$ sequence bits ($2^m$ numbers, e.g., $m=2 \implies \{0,1,2,3\}$), if $W_S = 2^m = 4$:
+  - Sender transmits `0, 1, 2, 3`. Receiver gets all 4, slides window to expect `0` next, and sends `ACK 0`.
+  - If all ACKs are lost, sender times out and **retransmits `0, 1, 2, 3`**. Receiver cannot tell whether `0` is a **new frame `0`** or a **retransmission of old frame `0`**!
+- Therefore, **maximum window size is $N \le 2^m - 1$** (minimum sequence numbers $= N + 1$, bits $= \lceil \log_2(N+1) \rceil$).
+
+### Efficiency
+$$\eta_{\text{GBN}} = \min\left(1,\; \frac{N}{1 + 2a}\right)$$
+To achieve **100% link utilization**, choose $N \ge 1 + 2a$.
+
+---
+
+## 23. Selective Repeat (SR) ARQ
+
+Improves upon Go-Back-N by eliminating unnecessary retransmissions on noisy links: **only the specific lost or corrupted frame is retransmitted**.
+
+### Key Rules
+1. **Equal Sender & Receiver Windows:** **$W_S = W_R = N$**.
+2. **Out-of-Order Buffering:** If frame `2` is lost and frames `3, 4` arrive cleanly, the receiver **stores `3` and `4` in its buffer** (instead of discarding them) and sends a **`NACK 2`** (or Selective ACK for `3, 4`).
+3. **Selective Retransmission:** Sender retransmits **only frame `2`**. Once `2` arrives, the receiver delivers `2, 3, 4` together in order to the Network layer and slides its window forward.
+4. **Per-Frame Timers:** Sender maintains an independent timer for each unacknowledged frame in its window.
+
+```text
+Sender (Ws = 4)                        Receiver (Wr = 4)
+  ── Frame 0 ──────────────────────►  Deliver 0, send ACK 0
+  ── Frame 1 ──────────────────────►  Deliver 1, send ACK 1
+  ── Frame 2 ──── X (Lost)
+  ── Frame 3 ──────────────────────►  Buffer 3! Send NACK 2 (or SACK 3)
+  ── Frame 4 ──────────────────────►  Buffer 4! Send SACK 4
+  ── Frame 2 (Only 2 Retransmit!) ─►  Accept 2 -> Deliver 2,3,4 in order!
+```
+
+### Window Size Constraint: Why $W_S = W_R \le 2^{m-1}$?
+- Both sender and receiver windows must never overlap in sequence space:
+  $$W_S + W_R \le 2^m \implies N + N \le 2^m \implies \mathbf{N \le 2^{m-1}}$$
+- **Example ($m = 2 \implies \{0,1,2,3\}$):** Max $W_S = W_R = 2^{2-1} = 2$.
+  - If $W = 3$ were allowed: sender sends `0, 1, 2`; receiver accepts them and slides its window to `{3, 0, 1}`. If all 3 ACKs are lost, sender retransmits `0` — which falls inside receiver's new window `{3, 0, 1}`, causing silent data corruption!
+- Minimum sequence numbers required for window $N$ is **$2N$** (bits $= \lceil \log_2(2N) \rceil$).
+
+### Comparison: Stop-and-Wait vs. Go-Back-N vs. Selective Repeat
+
+| Parameter | Stop-and-Wait ARQ | Go-Back-N ARQ | Selective Repeat ARQ |
+| :--- | :---: | :---: | :---: |
+| **Sender Window ($W_S$)** | $1$ | $N \le 2^m - 1$ | $N \le 2^{m-1}$ |
+| **Receiver Window ($W_R$)** | $1$ | $1$ | $N \le 2^{m-1}$ |
+| **Min Sequence Numbers** | $2$ ($1$ bit) | $N + 1$ | $2N$ |
+| **Out-of-Order Handling** | Discarded | Discarded | **Buffered** and sorted |
+| **ACK Type** | Single frame ACK | **Cumulative ACK** | Individual / Selective ACK + `NACK` |
+| **Retransmission** | Single frame | Lost frame + all subsequent frames | **Only** lost/corrupted frame |
+| **Ideal Utilization ($\eta$)** | $\dfrac{1}{1 + 2a}$ | $\min\left(1, \dfrac{N}{1 + 2a}\right)$ | $\min\left(1, \dfrac{N}{1 + 2a}\right)$ |
+| **Goodput on Noisy Links** | Very low | Drops sharply (re-sends good frames) | **Highest** (minimal re-sends) |
+| **Complexity & Memory** | Very Low | Moderate | High (per-frame timers + receiver buffer) |
+
+---
+
+# Part E: High-Yield Exam & Viva Q&A
+
+## 24. High-Yield Exam & Viva Q&A
 
 1. **What are the 5 components of a data communication system, and what are the 3 elements of a protocol?**
    - **Components:** Message, Sender, Receiver, Transmission Medium, and Protocol.
@@ -528,3 +781,17 @@ Modeled after the **postal system**—each message/packet is routed **independen
 
 8. **When should you prefer Connectionless (`UDP`) over Connection-Oriented (`TCP`)?**
    - Prefer `UDP` when low latency matters more than retransmitting stale packets (VoIP, live video streaming, multiplayer gaming), for single-packet request/reply protocols (`DNS`, `DHCP`), or for broadcast/multicast traffic.
+
+9. **What is the difference between the LLC and MAC sublayers of the Data Link Layer?**
+   - **MAC (Lower sublayer)** handles framing, 48-bit physical MAC addressing, and shared-channel access control (CSMA/CD, CSMA/CA, token passing). **LLC (Upper sublayer, IEEE 802.2)** provides a uniform interface to Network-layer protocols, protocol multiplexing, and optional flow/error control.
+
+10. **Why is Bit Stuffing preferred over Character Count framing?**
+    - Character Count fails catastrophically if a single bit flip corrupts the count byte (the receiver loses frame alignment permanently). Bit Stuffing (`01111110` flags with `0` inserted after five `1`s) allows the receiver to resynchronize cleanly at the next valid flag and works for arbitrary bit lengths.
+
+11. **Why is the maximum window size in Go-Back-N $2^m - 1$, whereas in Selective Repeat it is $2^{m-1}$?**
+    - In **GBN** ($W_R = 1$), $W_S + W_R \le 2^m \implies N + 1 \le 2^m \implies N \le 2^m - 1$ (prevents an entire lost-ACK window from mimicking fresh frames). In **SR** ($W_S = W_R = N$), both windows slide independently, so $W_S + W_R \le 2^m \implies 2N \le 2^m \implies N \le 2^{m-1}$.
+
+12. **A 1 Mbps link has a propagation delay of 20 ms and frame size of 1000 bits. What is Stop-and-Wait efficiency, and what window size gives 100% utilization in GBN/SR?**
+    - $T_t = \frac{1000}{10^6} = 1\text{ ms}$, $T_p = 20\text{ ms} \implies a = \frac{T_p}{T_t} = 20$.
+    - Stop-and-Wait $\eta = \frac{1}{1 + 2(20)} = \frac{1}{41} \approx \mathbf{2.44\%}$.
+    - For 100% utilization in GBN/SR, $N \ge 1 + 2a = \mathbf{41}$ frames (requiring at least $N+1 = 42 \implies 6$-bit sequence numbers in GBN, or $2N = 82 \implies 7$-bit sequence numbers in SR).
