@@ -72,9 +72,9 @@ btech-cse-daily-learning/
 - `Practical/` — Lab experiments, packet analysis, PyNetStack simulator, and Unit 1–4 revision practice/simulation scripts.
 
 #### 4. Formal Languages & Automata (`FLA/`)
-- `Notes/` — Theory of computation concepts, formal grammars, pumping lemma, Turing machines, and Unit 1–4 quick revision sheets & exam Q&A.
-- `Automata/` — DFA, NFA, epsilon-NFA, PDA, and TM state transition designs, plus runnable Unit 1–4 FA/CFG/CYK/PDA/TM/PCP simulators.
-- `Problems/` — Solved Unit 1–4 revision problems (subset construction, DFA minimization, Arden's theorem, CNF/GNF, PDA traces, Pumping Lemma proofs, TM designs, Rice's theorem & PCP).
+- `Notes/` — Theory of computation concepts, formal grammars, pumping lemma, Turing machines, Unit 1–4 quick revision sheets & full-syllabus summary.
+- `Automata/` — DFA, NFA, epsilon-NFA, PDA, and TM state transition designs, plus runnable Unit 1–4 FA/CFG/CYK/PDA/TM/PCP simulators and full-syllabus verifier.
+- `Problems/` — Solved Unit 1–4 revision & mock-exam problems (subset construction, DFA minimization, Mealy-to-Moore, Arden's theorem, CNF/CYK, DPDA/PDA traces, Pumping Lemma proofs, TM designs, Rice's theorem & PCP).
 
 #### 5. Microprocessors (`MP/`)
 - `Notes/` — Architecture, instruction sets, addressing modes, timing diagrams, and interfacing concepts.
@@ -99,7 +99,7 @@ Record each real study session below as you complete work.
 | DAA | Backtracking, Branch & Bound & Complexity | Unit 3–4 (Notes, Revision Sheet, Solved Problems & Runnable Demos) | 2026-12-13 |
 | Java | Core Java, OOP, Concurrency, GUI & JCF | Unit 1–4 (Notes, Revision Sheet & Runnable Demos) | 2026-12-09 |
 | CN | Networking & Protocols | Unit 1–4 (PyNetStack, Full Notes, Unit 1–4 Revision Sheets & Practice Scripts) | 2026-12-18 |
-| FLA | Automata & Formal Grammars | Unit 1–4 (Unit 1–4 Revision Sheets, Solved Problems & Automata Simulators) | 2026-12-16 |
+| FLA | Automata & Formal Grammars | Unit 1–4 (Full Revision Summary, Mock Exam Problems & Verifiers) | 2026-12-24 |
 | MP | Architecture, Assembly & Interfacing | Unit 1–4 (8085, 8086 + 8255/8254/8259A/8237) | 2026-12-02 |
 | SE | SDLC & Design | Not started | — |
 
@@ -107,6 +107,7 @@ Record each real study session below as you complete work.
 
 | Date (YYYY-MM-DD) | Subject | Topic / Activity | Files Added or Updated |
 | :--- | :--- | :--- | :--- |
+| 2026-12-24 | FLA | Full Syllabus Unit 1–4 Revision (master Chomsky hierarchy, closure & decidability matrices, DFA minimization with unreachable-state pruning, Myhill–Nerode witnesses, Mealy-to-Moore state splitting, Arden's theorem & right-linear grammar, generating-first CFG simplification, CYK $O(n^3)$ trace, DPDA for $a^i b^j c^k$ with $i+k=j$, 1-tape TM binary palindrome recognizer, $A_{TM} \le_m HALT_{TM}$, Rice's theorem & unary PCP + mock exam solutions & verifier) | [`FLA/Notes/unit1_to_4_full_revision_summary.md`](FLA/Notes/unit1_to_4_full_revision_summary.md), [`FLA/Problems/unit1_to_4_mock_exam_problems.md`](FLA/Problems/unit1_to_4_mock_exam_problems.md), [`FLA/Automata/unit1_to_4_revision_verifier.py`](FLA/Automata/unit1_to_4_revision_verifier.py) |
 | 2026-12-18 | CN | Unit 1 (Data communication & 5 components, historical development of computer networks, distributed processing, Internet hierarchy & standards; OSI 7-layer vs TCP/IP 4/5-layer models; Physical Layer functions, data representation, simplex/half-duplex/full-duplex modes, line coding & ASK/FSK/PSK/QAM/PCM modulation, FDM/WDM/TDM/CDMA multiplexing, circuit vs datagram/VC packet switching, guided & unguided transmission media, Mesh/Star/Bus/Ring/Tree/Hybrid topologies, connectionless vs connection-oriented services; Data Link Layer functions & services, LLC/MAC, 48-bit MAC addressing, framing & byte/bit stuffing, Sliding Window protocol, Stop-and-Wait, Go-Back-N & Selective Repeat ARQ + exam Q&A) | [`CN/Notes/unit1_introduction_models_physical_layer.md`](CN/Notes/unit1_introduction_models_physical_layer.md), [`CN/Notes/unit1_osi_physical_datalink.md`](CN/Notes/unit1_osi_physical_datalink.md), [`CN/Notes/unit1_unit2_revision_sheet.md`](CN/Notes/unit1_unit2_revision_sheet.md) |
 | 2026-12-16 | FLA | Unit 1 & Unit 2 Revision (DFA/NFA/$\varepsilon$-NFA & $\varepsilon$-closure subset construction, DFA minimization via partition refinement, Myhill–Nerode theorem, Moore vs. Mealy conversion, RE identities & Arden's theorem, regular grammars, Pumping Lemma for regular languages, closure & decidability + solved problems & runnable Python simulator) | [`FLA/Notes/unit1_unit2_revision_sheet.md`](FLA/Notes/unit1_unit2_revision_sheet.md), [`FLA/Problems/unit1_unit2_revision_problems.md`](FLA/Problems/unit1_unit2_revision_problems.md), [`FLA/Automata/unit1_unit2_revision_practice.py`](FLA/Automata/unit1_unit2_revision_practice.py) |
 | 2026-12-16 | CN | Unit 1 & Unit 2 Revision (OSI vs. TCP/IP PDUs & encapsulation, line coding, Nyquist/Shannon capacity, multiplexing/switching, HDLC bit stuffing, CRC polynomial check, Stop-and-Wait/GBN/SR ARQ efficiency & window bounds, Pure/Slotted ALOHA, CSMA/CD min frame, CSMA/CA, CDMA Walsh codes, IPv4 CIDR/VLSM/NAT/fragmentation, ARP/DHCP/ICMP, IPv6 & L1–L3 devices + exam Q&A and runnable verification script) | [`CN/Notes/unit1_unit2_revision_sheet.md`](CN/Notes/unit1_unit2_revision_sheet.md), [`CN/Practical/unit1_unit2_revision_practice.py`](CN/Practical/unit1_unit2_revision_practice.py) |
