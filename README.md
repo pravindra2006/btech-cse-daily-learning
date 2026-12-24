@@ -61,9 +61,9 @@ btech-cse-daily-learning/
 #### 2. Java Programming (`Java/`)
 - `Basics/` — Syntax, data types, control flow, arrays, strings, and JVM architecture.
 - `OOP/` — Classes, objects, inheritance, polymorphism, abstraction, interfaces, and encapsulation.
-- `Notes/` — Unit 3 notes covering Multithreading, Swing & AWT, Packages/Scopes, and Exception Handling, plus Unit 3–4 quick revision sheet & exam Q&A.
+- `Notes/` — Unit 3 notes (Multithreading, Swing & AWT, Packages/Scopes, Exceptions), Unit 1–2 & Unit 3–4 quick revision sheets & full-syllabus summary.
 - `Collections/` — Unit 4 notes covering Java Collections Framework (`List`, `Set`, `Map`, iterators, generics), JDBC, I/O Streams & `RandomAccessFile`, Reflection, and Java 9 features.
-- `Programs/` — General practice programs, mini-exercises, and lab implementations.
+- `Programs/` — General practice programs, mini-exercises, lab implementations & Unit 1–4 revision verifiers.
 - `Assignments/` — Coursework assignments and mini-projects.
 
 #### 3. Computer Networks (`CN/`)
@@ -97,7 +97,7 @@ Record each real study session below as you complete work.
 | Subject | Focus Area | Current Status | Last Updated |
 | :--- | :--- | :--- | :--- |
 | DAA | Backtracking, Branch & Bound & Complexity | Unit 3–4 (Notes, Revision Sheet, Solved Problems & Runnable Demos) | 2026-12-13 |
-| Java | Core Java, OOP, Concurrency, GUI & JCF | Unit 1–4 (Notes, Revision Sheet & Runnable Demos) | 2026-12-09 |
+| Java | Core Java, OOP, Concurrency, GUI & JCF | Unit 1–4 (Full Revision Summary, Unit 1–4 Revision Sheets & Verifiers) | 2026-12-24 |
 | CN | Networking & Protocols | Unit 1–4 (PyNetStack, Full Revision Summary, Solved Numericals & Verifiers) | 2026-12-24 |
 | FLA | Automata & Formal Grammars | Unit 1–4 (Full Revision Summary, Mock Exam Problems & Verifiers) | 2026-12-24 |
 | MP | Architecture, Assembly & Interfacing | Unit 1–4 (8085, 8086 + 8255/8254/8259A/8237) | 2026-12-02 |
@@ -107,6 +107,7 @@ Record each real study session below as you complete work.
 
 | Date (YYYY-MM-DD) | Subject | Topic / Activity | Files Added or Updated |
 | :--- | :--- | :--- | :--- |
+| 2026-12-24 | Java | Full Syllabus Unit 1–4 Revision (JVM/JRE/JDK & ClassLoader parent delegation, type promotion & `>>>`, `Integer` cache, static/instance/constructor init order, pass-by-value vs ref mutation, dynamic dispatch vs field/static hiding, `StringBuffer`/`StringTokenizer`, Applet lifecycle, thread states & `wait`/`notifyAll`, `finally` & try-with-resources suppressed exceptions, `equals`/`hashCode`, `TreeSet`, PECS, `RandomAccessFile`, private reflection & Java 9 APIs + Unit 1–2 sheet, Unit 1–4 summary & verifier) | [`Java/Notes/unit1_unit2_revision_sheet.md`](Java/Notes/unit1_unit2_revision_sheet.md), [`Java/Notes/unit1_to_4_full_revision_summary.md`](Java/Notes/unit1_to_4_full_revision_summary.md), [`Java/Programs/Unit1To4RevisionVerifier.java`](Java/Programs/Unit1To4RevisionVerifier.java) |
 | 2026-12-24 | CN | Full Syllabus Unit 1–4 Revision (end-to-end packet encapsulation cheat sheet, master formula & port lookup tables, architecture/security contrasts, Nyquist/Shannon capacity, HDLC bit stuffing, CRC-4, ARQ efficiency, VLSM subnetting on `172.16.4.0/22`, IPv4 MTU fragmentation, Slotted ALOHA, CSMA/CD min frame, TCP sequence/ACK lifecycle, Token Bucket burst, TCP Reno `cwnd` timeline & RSA modexp + solved numericals & verifier) | [`CN/Notes/unit1_to_4_full_revision_summary.md`](CN/Notes/unit1_to_4_full_revision_summary.md), [`CN/Concepts/unit1_to_4_solved_numericals.md`](CN/Concepts/unit1_to_4_solved_numericals.md), [`CN/Practical/unit1_to_4_revision_verifier.py`](CN/Practical/unit1_to_4_revision_verifier.py) |
 | 2026-12-24 | FLA | Full Syllabus Unit 1–4 Revision (master Chomsky hierarchy, closure & decidability matrices, DFA minimization with unreachable-state pruning, Myhill–Nerode witnesses, Mealy-to-Moore state splitting, Arden's theorem & right-linear grammar, generating-first CFG simplification, CYK $O(n^3)$ trace, DPDA for $a^i b^j c^k$ with $i+k=j$, 1-tape TM binary palindrome recognizer, $A_{TM} \le_m HALT_{TM}$, Rice's theorem & unary PCP + mock exam solutions & verifier) | [`FLA/Notes/unit1_to_4_full_revision_summary.md`](FLA/Notes/unit1_to_4_full_revision_summary.md), [`FLA/Problems/unit1_to_4_mock_exam_problems.md`](FLA/Problems/unit1_to_4_mock_exam_problems.md), [`FLA/Automata/unit1_to_4_revision_verifier.py`](FLA/Automata/unit1_to_4_revision_verifier.py) |
 | 2026-12-18 | CN | Unit 1 (Data communication & 5 components, historical development of computer networks, distributed processing, Internet hierarchy & standards; OSI 7-layer vs TCP/IP 4/5-layer models; Physical Layer functions, data representation, simplex/half-duplex/full-duplex modes, line coding & ASK/FSK/PSK/QAM/PCM modulation, FDM/WDM/TDM/CDMA multiplexing, circuit vs datagram/VC packet switching, guided & unguided transmission media, Mesh/Star/Bus/Ring/Tree/Hybrid topologies, connectionless vs connection-oriented services; Data Link Layer functions & services, LLC/MAC, 48-bit MAC addressing, framing & byte/bit stuffing, Sliding Window protocol, Stop-and-Wait, Go-Back-N & Selective Repeat ARQ + exam Q&A) | [`CN/Notes/unit1_introduction_models_physical_layer.md`](CN/Notes/unit1_introduction_models_physical_layer.md), [`CN/Notes/unit1_osi_physical_datalink.md`](CN/Notes/unit1_osi_physical_datalink.md), [`CN/Notes/unit1_unit2_revision_sheet.md`](CN/Notes/unit1_unit2_revision_sheet.md) |
