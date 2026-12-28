@@ -82,9 +82,9 @@ btech-cse-daily-learning/
 - `Practical/` — Lab manual experiments, kit/simulator programs, and observations.
 
 #### 6. Software Engineering (`SE/`)
-- `Notes/` — SDLC models, requirements engineering, software design, testing, and maintenance notes.
-- `Diagrams/` — UML diagrams (use-case, class, sequence, activity, ER, and DFD).
-- `Case-Studies/` — System design analyses, SRS documents, and real-world software engineering studies.
+- `Notes/` — Unit 1 syllabus notes & revision sheet (software process, crisis, SDLC models, SPM metrics, COCOMO, staffing, risk/RMMM, scheduling) plus upcoming design, testing, and maintenance units.
+- `Diagrams/` — SDLC lifecycle, staffing, team topology, CPM/PERT activity network, and UML diagrams (use-case, class, sequence, activity, ER, and DFD).
+- `Case-Studies/` — Solved Unit 1 numericals & SDLC selection case studies, runnable Python verifier, system design analyses, and SRS studies.
 
 ---
 
@@ -101,12 +101,13 @@ Record each real study session below as you complete work.
 | CN | Networking & Protocols | Unit 1–4 (PyNetStack, Full Revision Summary, Solved Numericals & Verifiers) | 2026-12-26 |
 | FLA | Automata & Formal Grammars | Unit 1–4 (Full Revision Summary, Mock Exam Problems & Verifiers) | 2026-12-26 |
 | MP | Architecture, Assembly & Interfacing | Unit 1–4 (8085, 8086 + 8255/8254/8259A/8237) | 2026-12-02 |
-| SE | SDLC, Project Management & Design | Unit 1 (Introduction & Software Project Management) | 2026-12-27 |
+| SE | SDLC, Project Management & Design | Unit 1 (Notes, Revision Sheet, Diagrams, Solved Numericals/Case Studies & Verifier) | 2026-12-28 |
 
 ### Daily Log
 
 | Date (YYYY-MM-DD) | Subject | Topic / Activity | Files Added or Updated |
 | :--- | :--- | :--- | :--- |
+| 2026-12-28 | SE | Unit 1 Revision (Software Process, Characteristics, Crisis, SDLC Models: Classical/Iterative Waterfall, Prototyping, Incremental, RAD, Spiral, V-Model, Agile; Software Project Management: 4 P's, $W^5HH$, LOC/Function Points/Halstead metrics, Delphi/Empirical estimation, Basic & Intermediate COCOMO-81, Norden–Rayleigh staffing & Putnam trade-off, Brooks' Law, DD/CD/CC team structures, Risk Exposure & RMMM, Gantt/CPM/PERT & Earned Value Analysis + ASCII diagrams, solved numericals & automated verifier) | [`SE/Notes/unit1_introduction_and_project_management.md`](SE/Notes/unit1_introduction_and_project_management.md), [`SE/Notes/unit1_revision_sheet.md`](SE/Notes/unit1_revision_sheet.md), [`SE/Diagrams/unit1_sdlc_and_management_diagrams.md`](SE/Diagrams/unit1_sdlc_and_management_diagrams.md), [`SE/Case-Studies/unit1_solved_numericals_and_case_studies.md`](SE/Case-Studies/unit1_solved_numericals_and_case_studies.md), [`SE/Case-Studies/unit1_revision_verifier.py`](SE/Case-Studies/unit1_revision_verifier.py), [`README.md`](README.md) |
 | 2026-12-27 | SE | Unit 1 (Introduction: the process, software products, emergence of software engineering, evolving role of software, software life cycle models, software characteristics, applications, software crisis; Software Project Management: project management concepts, software process and project metrics, project planning, project size estimation metrics, project estimation techniques, empirical estimation techniques, COCOMO heuristic estimation, staffing level estimation, team structures, staffing, risk analysis and management, project scheduling and tracking) | [`README.md`](README.md) (study log only; no notes created) |
 | 2026-12-26 | Java | Unit 1–4 Full Syllabus Revision Session (reviewed JVM/ClassLoader, primitive promotion/`>>>`, init order, overriding vs hiding, multithreading/`wait`-`notifyAll`, Swing/AWT, exceptions/try-with-resources, Collections/PECS, JDBC, I/O/`RAF`, Reflection & Java 9 APIs + re-verified `Unit1To4RevisionVerifier`) | [`README.md`](README.md) (reviewed [`Java/Notes/unit1_to_4_full_revision_summary.md`](Java/Notes/unit1_to_4_full_revision_summary.md), [`Java/Notes/unit1_unit2_revision_sheet.md`](Java/Notes/unit1_unit2_revision_sheet.md), [`Java/Notes/unit3_unit4_revision_sheet.md`](Java/Notes/unit3_unit4_revision_sheet.md), [`Java/Programs/Unit1To4RevisionVerifier.java`](Java/Programs/Unit1To4RevisionVerifier.java)) |
 | 2026-12-26 | DAA | Unit 1–4 Full Syllabus Revision Session (reviewed asymptotics/Master Theorem, DSU, Divide & Conquer, Greedy MST/Dijkstra/Job Sequencing, DP OBST/0-1 Knapsack/Held–Karp TSP, Backtracking, LC Branch & Bound & NP-Completeness reductions + re-verified full-syllabus checks) | [`README.md`](README.md) (reviewed [`DAA/Notes/unit1_to_4_full_revision_summary.md`](DAA/Notes/unit1_to_4_full_revision_summary.md), [`DAA/Assignments/unit1_to_4_mock_exam_problems.md`](DAA/Assignments/unit1_to_4_mock_exam_problems.md), [`DAA/Programs/unit1_to_4_revision_verifier.py`](DAA/Programs/unit1_to_4_revision_verifier.py)) |
